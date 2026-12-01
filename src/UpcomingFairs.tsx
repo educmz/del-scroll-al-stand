@@ -171,7 +171,7 @@ function AdditionalPhotos({ fair }: { fair: Fair }) {
     <div className="fair-subsection fair-photo-section" id="feria-fotos">
       <div className="fair-subsection-heading">
         <div><span className="fair-mini-label">UNA EXPERIENCIA PARA RECORDAR</span><h3>Conoce el ambiente de la feria</h3></div>
-        <p>Imágenes referenciales y espacios para publicar más fotografías de la edición.</p>
+        <p>Descubre el ambiente, los emprendimientos y los productos que puedes encontrar en nuestras ferias.</p>
       </div>
       <div className="fair-photos-grid">
         {photos.map((photo, index) => (
