@@ -184,7 +184,7 @@ function AdditionalPhotos({ fair }: { fair: Fair }) {
                 <span>{photo.note || 'Fotografía pendiente'}</span>
               </div>
             )}
-            <figcaption><strong>{photo.title}</strong><small>{photo.note || 'Imagen del evento'}</small></figcaption>
+            <figcaption><strong>{photo.title}</strong>{photo.note && <small>{photo.note}</small>}</figcaption>
           </figure>
         ))}
       </div>
