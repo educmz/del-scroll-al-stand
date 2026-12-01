@@ -261,8 +261,8 @@ export default function StandPlans() {
         showSwoosh
         title={<><span>Planes y</span><em>precios</em></>}
         description="Encuentra el espacio ideal para tu marca y elige cómo participar en nuestras ferias."
-        imageFile="planes-portada.png"
-        imageAlt="Emprendedora en su stand de feria"
+        imageFile="planes-portada.jpg"
+        imageAlt="Emprendedores revisando los planes y la distribución de stands de la feria"
         actions={
           <>
             <JumpToForm className="page-hero__button page-hero__button--primary">Postula tu marca</JumpToForm>
