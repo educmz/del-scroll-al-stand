@@ -61,11 +61,11 @@ export const featuredFair: Fair = {
   scheduleIsExample: true,
   access: 'Ingreso libre',
   accessIsExample: true,
-  // La fotografía existente es referencial, no se presenta como foto de 2026.
+  // Las imágenes son referenciales y no se presentan como fotografías de la edición de 2026.
   photos: [
-    { file: 'feria-portada.png', alt: 'Imagen ilustrativa de una feria de emprendimientos', title: 'Ambiente de feria', note: 'Imagen referencial' },
-    { title: 'Emprendedores y stands', alt: 'Fotografía del evento pendiente de publicar', note: 'Fotografía por publicar' },
-    { title: 'Regalos y productos', alt: 'Fotografía del evento pendiente de publicar', note: 'Fotografía por publicar' },
+    { file: 'feria-ambiente-1.jpg', alt: 'Ambiente de una feria de emprendimientos', title: 'Ambiente de feria', note: 'Imagen referencial' },
+    { file: 'feria-ambiente-2.jpg', title: 'Emprendedores y stands', alt: 'Imagen referencial de emprendedores y stands', note: 'Imagen referencial' },
+    { file: 'feria-ambiente-3.jpg', title: 'Regalos y productos', alt: 'Imagen referencial de regalos y productos', note: 'Imagen referencial' },
   ],
   // Añadir marcas solo cuando confirmen su participación.
   invitedBrands: [],
