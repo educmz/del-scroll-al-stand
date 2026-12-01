@@ -134,8 +134,8 @@ export default function Entrepreneurs() {
         showSwoosh
         title={<><span>Tu marca</span><em>en persona</em></>}
         description="Conecta con nuevos clientes y haz que más personas descubran lo que haces."
-        imageFile="para-emprendedores-portada.png"
-        imageAlt="Emprendedora atendiendo a una visitante en su stand"
+        imageFile="emprendedores-portada.jpg"
+        imageAlt="Emprendedor mostrando sus productos artesanales en un stand"
         actions={
           <>
             <a href="#planes-postular" className="page-hero__button page-hero__button--primary">
