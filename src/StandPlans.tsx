@@ -28,7 +28,7 @@ const plans: {
     tagline: 'Ideal para emprendedores que se inician en ferias.',
     price: 149,
     features: ['Espacio en feria', 'Mesas y silla', 'Difusión en redes'],
-    photo: 'stand-basico.png',
+    photo: 'stand-basico.jpg',
   },
   {
     id: 'plus',
@@ -36,7 +36,7 @@ const plans: {
     tagline: 'Más visibilidad y presencia para tu marca.',
     price: 249,
     features: ['Espacio preferente', 'Mesas, sillas y señalética básica', 'Electricidad incluida', 'Difusión destacada en redes'],
-    photo: 'stand-plus.png',
+    photo: 'stand-plus.jpg',
   },
   {
     id: 'premium',
@@ -44,7 +44,7 @@ const plans: {
     tagline: 'Máxima exposición y una experiencia completa.',
     price: 399,
     features: ['Ubicación principal (alto tráfico)', 'Mobiliario y señalética personalizada', 'Electricidad incluida', 'Difusión top en redes y web', 'Asesoría de montaje'],
-    photo: 'stand-premium.png',
+    photo: 'stand-premium.jpg',
   },
 ]
 
