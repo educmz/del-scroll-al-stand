@@ -32,6 +32,7 @@ export type Fair = {
   description?: string
   photos?: FairPhoto[]
   invitedBrands?: InvitedBrand[]
+  brandPhotos?: { file: string; alt: string }[]
   applicationsOpen?: boolean
 }
 
@@ -68,6 +69,12 @@ export const featuredFair: Fair = {
   ],
   // Añadir marcas solo cuando confirmen su participación.
   invitedBrands: [],
+  brandPhotos: [
+    { file: 'feria-marca-1.jpg', alt: 'Emprendimiento gastronómico' },
+    { file: 'feria-marca-2.jpg', alt: 'Emprendimiento de artesanía' },
+    { file: 'feria-marca-3.jpg', alt: 'Emprendimiento de plantas' },
+    { file: 'feria-marca-4.jpg', alt: 'Emprendimiento de calzado' },
+  ],
   // applicationsOpen: true
 }
 
