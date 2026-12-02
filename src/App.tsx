@@ -681,7 +681,7 @@ function App() {
             <h2 id="join-title">¿Listo para llevar tu marca del scroll al stand?</h2>
             <p>Sé parte de nuestras próximas ferias y conecta con más personas en el mundo real.</p>
           </div>
-          <a className="join-cta" href="#participar">
+          <a className="join-cta" href="#planes-postular">
             <Store aria-hidden="true" size={25} strokeWidth={1.9} />
             <span>Quiero participar ahora</span>
             <ArrowUpRight className="join-cta-arrow" aria-hidden="true" size={19} strokeWidth={2.2} />
