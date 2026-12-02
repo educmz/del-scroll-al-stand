@@ -1,3 +1,4 @@
+import { pageHref, currentRoute } from './routing'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import AboutUs from './AboutUs'
 import TitleRays from './TitleRays'
@@ -210,7 +211,7 @@ function HangingBrand() {
   return (
     <div className="brand-hanger">
       <motion.a
-        href="#inicio"
+        href={pageHref('#inicio')}
         className="brand brand-hanging-sign"
         aria-label="Del Scroll al Stand — Inicio"
         style={{ rotateX: pitch, boxShadow: signShadow }}
@@ -241,7 +242,7 @@ function App() {
   const [testimonialRepeatCount, setTestimonialRepeatCount] = useState(
     () => Math.max(2, Math.ceil(window.innerWidth / 900) + 1),
   )
-  const [currentHash, setCurrentHash] = useState(() => window.location.hash)
+  const [currentHash, setCurrentHash] = useState(currentRoute)
   const [navPill, setNavPill] = useState<{ left: number; top: number; width: number; height: number } | null>(null)
   const navRef = useRef<HTMLElement | null>(null)
   const processGridRef = useRef<HTMLDivElement | null>(null)
@@ -291,7 +292,7 @@ function App() {
 
     const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>('.nav-link'))
     const updatePill = () => {
-      const link = links.find((item) => item.getAttribute('href') === activeHref)
+      const link = links.find((item) => item.getAttribute('href') === pageHref(activeHref))
       if (!link || link.offsetWidth === 0 || link.offsetHeight === 0) {
         setNavPill(null)
         return
@@ -329,7 +330,7 @@ function App() {
 
   useEffect(() => {
     const onHashChange = () => {
-      setCurrentHash(window.location.hash)
+      setCurrentHash(currentRoute())
       setMenuOpen(false)
     }
     window.addEventListener('hashchange', onHashChange)
@@ -380,7 +381,7 @@ function App() {
             {navigation.map((item) => (
               <a
                 key={item.label}
-                href={item.href}
+                href={pageHref(item.href)}
                 className={`nav-link ${item.href === activeHref ? 'is-active' : ''}`}
                 aria-current={item.href === activeHref ? 'page' : undefined}
                 onClick={() => setMenuOpen(false)}
@@ -390,7 +391,7 @@ function App() {
             ))}
             <a
               className="mobile-participate"
-              href={participateHref}
+              href={participateHref.startsWith('#') ? pageHref(participateHref) : participateHref}
               onClick={(event) => {
                 setMenuOpen(false)
                 if (isPlans) {
@@ -406,7 +407,7 @@ function App() {
 
           <a
             className="header-cta"
-            href={participateHref}
+            href={participateHref.startsWith('#') ? pageHref(participateHref) : participateHref}
             onClick={(event) => {
               if (isPlans) {
                 event.preventDefault()
@@ -470,11 +471,11 @@ function App() {
                 </p>
 
                 <div className="hero-actions">
-                  <a className="btn btn-primary" href="#participar">
+                  <a className="btn btn-primary" href={pageHref('#participar')}>
                     Participar en una feria
                     <ArrowUpRight aria-hidden="true" size={20} strokeWidth={2.4} />
                   </a>
-                  <a className="btn btn-secondary" href="#sobre-nosotros">
+                  <a className="btn btn-secondary" href={pageHref('#sobre-nosotros')}>
                     <CirclePlay aria-hidden="true" size={21} strokeWidth={2.1} />
                     Conoce el proyecto
                   </a>
@@ -681,7 +682,7 @@ function App() {
             <h2 id="join-title">¿Listo para llevar tu marca del scroll al stand?</h2>
             <p>Sé parte de nuestras próximas ferias y conecta con más personas en el mundo real.</p>
           </div>
-          <a className="join-cta" href="#planes-postular">
+          <a className="join-cta" href={pageHref('#planes-postular')}>
             <Store aria-hidden="true" size={25} strokeWidth={1.9} />
             <span>Quiero participar ahora</span>
             <ArrowUpRight className="join-cta-arrow" aria-hidden="true" size={19} strokeWidth={2.2} />
@@ -708,11 +709,11 @@ function App() {
 
           <nav className="footer-column" aria-label="Enlaces">
             <h3>Enlaces</h3>
-            <a href="#inicio">Inicio</a>
-            <a href="#proximas-ferias">Ferias</a>
-            <a href="#preguntas-frecuentes">Preguntas frecuentes</a>
-            <a href="#planes">Planes y precios</a>
-            <a href="#emprendedores">Emprendedores</a>
+            <a href={pageHref('#inicio')}>Inicio</a>
+            <a href={pageHref('#proximas-ferias')}>Ferias</a>
+            <a href={pageHref('#preguntas-frecuentes')}>Preguntas frecuentes</a>
+            <a href={pageHref('#planes')}>Planes y precios</a>
+            <a href={pageHref('#emprendedores')}>Emprendedores</a>
           </nav>
 
           <div className="footer-column footer-contact" aria-label="Contacto">
@@ -723,8 +724,8 @@ function App() {
 
           <nav className="footer-column" aria-label="Sobre nosotros">
             <h3>Sobre nosotros</h3>
-            <a href="#sobre-nosotros">Nuestra historia</a>
-            <a href="#planes-postular">Postula tu marca</a>
+            <a href={pageHref('#sobre-nosotros')}>Nuestra historia</a>
+            <a href={pageHref('#planes-postular')}>Postula tu marca</a>
           </nav>
 
           <div className="footer-socials">
