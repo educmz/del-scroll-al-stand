@@ -28,7 +28,7 @@ const plans: {
     tagline: 'Ideal para emprendedores que se inician en ferias.',
     price: 149,
     features: ['Espacio en feria', 'Mesas y silla', 'Difusión en redes'],
-    photo: 'stand-basico.png',
+    photo: 'stand-basico.jpg',
   },
   {
     id: 'plus',
@@ -36,7 +36,7 @@ const plans: {
     tagline: 'Más visibilidad y presencia para tu marca.',
     price: 249,
     features: ['Espacio preferente', 'Mesas, sillas y señalética básica', 'Electricidad incluida', 'Difusión destacada en redes'],
-    photo: 'stand-plus.png',
+    photo: 'stand-plus.jpg',
   },
   {
     id: 'premium',
@@ -44,7 +44,7 @@ const plans: {
     tagline: 'Máxima exposición y una experiencia completa.',
     price: 399,
     features: ['Ubicación principal (alto tráfico)', 'Mobiliario y señalética personalizada', 'Electricidad incluida', 'Difusión top en redes y web', 'Asesoría de montaje'],
-    photo: 'stand-premium.png',
+    photo: 'stand-premium.jpg',
   },
 ]
 
@@ -261,8 +261,8 @@ export default function StandPlans() {
         showSwoosh
         title={<><span>Planes y</span><em>precios</em></>}
         description="Encuentra el espacio ideal para tu marca y elige cómo participar en nuestras ferias."
-        imageFile="planes-portada.png"
-        imageAlt="Emprendedora en su stand de feria"
+        imageFile="planes-portada.jpg"
+        imageAlt="Emprendedores revisando los planes y la distribución de stands de la feria"
         actions={
           <>
             <JumpToForm className="page-hero__button page-hero__button--primary">Postula tu marca</JumpToForm>

@@ -7,8 +7,8 @@
   isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 40%) minmax(0, 60%);
-  width: min(100%, 1560px);
-  min-height: 460px;
+  width: 100%;
+  min-height: max(460px, 29.4872vw);
   margin: 0 auto;
   overflow: hidden;
   /* Rojo granate original: transición sutil de arriba hacia abajo, común a las cuatro portadas. */

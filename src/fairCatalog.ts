@@ -32,6 +32,7 @@ export type Fair = {
   description?: string
   photos?: FairPhoto[]
   invitedBrands?: InvitedBrand[]
+  brandPhotos?: { file: string; alt: string }[]
   applicationsOpen?: boolean
 }
 
@@ -61,14 +62,19 @@ export const featuredFair: Fair = {
   scheduleIsExample: true,
   access: 'Ingreso libre',
   accessIsExample: true,
-  // La fotografía existente es referencial, no se presenta como foto de 2026.
   photos: [
-    { file: 'feria-portada.png', alt: 'Imagen ilustrativa de una feria de emprendimientos', title: 'Ambiente de feria', note: 'Imagen referencial' },
-    { title: 'Emprendedores y stands', alt: 'Fotografía del evento pendiente de publicar', note: 'Fotografía por publicar' },
-    { title: 'Regalos y productos', alt: 'Fotografía del evento pendiente de publicar', note: 'Fotografía por publicar' },
+    { file: 'feria-ambiente-1.jpg', alt: 'Ambiente de una feria de emprendimientos', title: 'Ambiente de feria' },
+    { file: 'feria-ambiente-2.jpg', title: 'Emprendedores y stands', alt: 'Emprendedores y stands' },
+    { file: 'feria-ambiente-3.jpg', title: 'Regalos y productos', alt: 'Regalos y productos' },
   ],
   // Añadir marcas solo cuando confirmen su participación.
   invitedBrands: [],
+  brandPhotos: [
+    { file: 'feria-marca-1.jpg', alt: 'Emprendimiento gastronómico' },
+    { file: 'feria-marca-2.jpg', alt: 'Emprendimiento de artesanía' },
+    { file: 'feria-marca-3.jpg', alt: 'Emprendimiento de plantas' },
+    { file: 'feria-marca-4.jpg', alt: 'Emprendimiento de calzado' },
+  ],
   // applicationsOpen: true
 }
 

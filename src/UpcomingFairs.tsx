@@ -171,7 +171,7 @@ function AdditionalPhotos({ fair }: { fair: Fair }) {
     <div className="fair-subsection fair-photo-section" id="feria-fotos">
       <div className="fair-subsection-heading">
         <div><span className="fair-mini-label">UNA EXPERIENCIA PARA RECORDAR</span><h3>Conoce el ambiente de la feria</h3></div>
-        <p>Imágenes referenciales y espacios para publicar más fotografías de la edición.</p>
+        <p>Descubre el ambiente, los emprendimientos y los productos que puedes encontrar en nuestras ferias.</p>
       </div>
       <div className="fair-photos-grid">
         {photos.map((photo, index) => (
@@ -184,7 +184,7 @@ function AdditionalPhotos({ fair }: { fair: Fair }) {
                 <span>{photo.note || 'Fotografía pendiente'}</span>
               </div>
             )}
-            <figcaption><strong>{photo.title}</strong><small>{photo.note || 'Imagen del evento'}</small></figcaption>
+            <figcaption><strong>{photo.title}</strong>{photo.note && <small>{photo.note}</small>}</figcaption>
           </figure>
         ))}
       </div>
@@ -194,6 +194,7 @@ function AdditionalPhotos({ fair }: { fair: Fair }) {
 
 function GuestBrands({ fair }: { fair: Fair }) {
   const brands = fair.invitedBrands || []
+  const brandPhotos = fair.brandPhotos || []
   return (
     <div className="fair-subsection fair-brands-section" id="que-encontraras">
       <div className="fair-subsection-heading">
@@ -210,6 +211,10 @@ function GuestBrands({ fair }: { fair: Fair }) {
             <p>{brand.category}</p>
             {brand.website && <a href={brand.website} target="_blank" rel="noopener noreferrer">Conocer marca <ArrowUpRight size={14} aria-hidden="true" /></a>}
           </article>
+        )) : brandPhotos.length ? brandPhotos.map((photo) => (
+          <figure className="fair-brand-photo-tile" key={photo.file}>
+            <FairPhoto file={photo.file} alt={photo.alt} className="fair-brand-photo" />
+          </figure>
         )) : Array.from({ length: 4 }, (_, index) => (
           <article className="fair-brand-card fair-brand-card--pending" key={index}>
             <div className="fair-brand-avatar"><ShoppingBag size={29} strokeWidth={1.7} aria-hidden="true" /></div>
@@ -218,7 +223,7 @@ function GuestBrands({ fair }: { fair: Fair }) {
           </article>
         ))}
       </div>
-      {!brands.length && (
+      {!brands.length && !brandPhotos.length && (
         <p className="fair-brands-note"><Info size={16} aria-hidden="true" /> Las marcas mostradas son espacios reservados, no confirmaciones de participación.</p>
       )}
       <div className="fair-category-strip" aria-label="Rubros previstos para la feria">
@@ -425,7 +430,7 @@ export default function UpcomingFairs({ selectedEditionId = null }: { selectedEd
           showSwoosh
           title={<><span>Vive</span><em>nuestras fiestas</em></>}
           description="Descubre marcas locales, nuevas experiencias y los próximos encuentros de nuestra comunidad."
-          imageFile="feria-portada.png"
+          imageFile="ferias-portada-nueva.jpg"
           imageAlt="Ambiente de una feria de emprendimientos con stands y visitantes"
           actions={
             <>
