@@ -9,7 +9,6 @@ export default function AboutUs() {
       <PageHero
         id="about-main-title"
         variant="about"
-        eyebrow="DEL SCROLL AL STAND"
         compactTitle
         hideDecorations
         title={<><span>Nuestra</span><em>historia</em></>}
