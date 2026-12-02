@@ -131,7 +131,6 @@ export default function Entrepreneurs() {
       <PageHero
         id="entre-main-title"
         variant="entrepreneurs"
-        eyebrow="PARA EMPRENDEDORES"
         compactTitle
         hideDecorations
         title={<><span>Tu marca</span><em>en persona</em></>}
