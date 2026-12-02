@@ -545,7 +545,7 @@ function App() {
                 </p>
 
                 <div className="hero-actions">
-                  <a className="btn btn-primary" href={pageHref('#participar')}>
+                  <a className="btn btn-primary" href={pageHref('#planes-postular')}>
                     Participar en una feria
                     <ArrowUpRight aria-hidden="true" size={20} strokeWidth={2.4} />
                   </a>
