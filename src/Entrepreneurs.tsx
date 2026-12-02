@@ -1,3 +1,4 @@
+import { pageHref } from './routing'
 import { useState } from 'react'
 import {
   ArrowRight, CalendarDays, ChartNoAxesCombined,
@@ -139,10 +140,10 @@ export default function Entrepreneurs() {
         imageAlt="Emprendedor mostrando sus productos artesanales en un stand"
         actions={
           <>
-            <a href="#planes-postular" className="page-hero__button page-hero__button--primary">
+            <a href={pageHref('#planes-postular')} className="page-hero__button page-hero__button--primary">
               Postula tu marca
             </a>
-            <a href="#planes" className="page-hero__button page-hero__button--secondary">
+            <a href={pageHref('#planes')} className="page-hero__button page-hero__button--secondary">
               Ver planes
             </a>
           </>
@@ -215,7 +216,7 @@ export default function Entrepreneurs() {
               <a href={fairApplicationHref(featuredFair)} className="entre-event-cta">
                 Postula tu marca <ArrowRight size={19} aria-hidden="true" />
               </a>
-              <a href="#proximas-ferias" className="entre-event-link">
+              <a href={pageHref('#proximas-ferias')} className="entre-event-link">
                 Conoce la feria <ArrowRight size={17} aria-hidden="true" />
               </a>
             </div>
