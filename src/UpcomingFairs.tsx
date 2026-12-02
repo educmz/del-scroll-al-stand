@@ -419,9 +419,10 @@ export default function UpcomingFairs({ selectedEditionId = null }: { selectedEd
       <div id="feria-destacada">
         <PageHero
           id="fair-main-title"
+        variant="fairs"
+        eyebrow="ENCUENTROS QUE INSPIRAN"
           compactTitle
           hideDecorations
-          showSwoosh
           title={<><span>Vive</span><em>nuestras fiestas</em></>}
           description="Descubre marcas locales, nuevas experiencias y los próximos encuentros de nuestra comunidad."
           imageFile="ferias-portada-nueva.jpg"
