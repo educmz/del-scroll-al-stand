@@ -1868,45 +1868,50 @@ a.social-icon:hover { background: #ffcf7a; color: #1b1d4e; }
 }
 
 
-/* Inicio: fotografía a todo el ancho con contraste localizado detrás del texto. */
+/* Inicio: portada fotográfica de pantalla completa con composición centrada. */
 .hero { isolation: isolate; background: #30202a; }
 .hero::before {
   content: '';
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(90deg, #201d1bcc 0%, #201d1bb0 33%, #201d1b30 68%, #201d1b0a 100%);
+  background: radial-gradient(ellipse at center, #201d1bc4 0%, #201d1b99 42%, #201d1b55 76%, #201d1b33 100%);
 }
-.hero .hero-content { display: flex; align-items: center; min-height: inherit; }
-.hero .hero-copy { width: min(100%, 690px); max-width: none; padding: clamp(45px, 5vw, 76px) clamp(28px, 5vw, 80px); text-align: left; }
-.hero .headline-art { width: min(100%, 420px); margin: 0 0 22px; }
-.hero .hero-title-image { filter: drop-shadow(1px 0 0 #fff5df) drop-shadow(-1px 0 0 #fff5df) drop-shadow(0 1px 0 #fff5df) drop-shadow(0 -1px 0 #fff5df) drop-shadow(0 3px 9px #0005); }
-.hero .hero-message { margin: 0; }
-.hero .hero-slogan { color: #fff9f2; margin: 0 0 18px; font-size: clamp(26px, 2.8vw, 38px); }
-.hero .hero-slogan em { color: #ffd59b; }
+.hero .hero-content { display: flex; align-items: center; justify-content: center; min-height: inherit; width: 100%; }
+.hero .hero-copy { width: min(100%, 1050px); max-width: none; padding: clamp(44px, 6vw, 86px) clamp(24px, 5vw, 70px); text-align: center; }
+.hero .hero-message { width: 100%; max-width: none; margin: 0 auto; }
+.hero .hero-slogan {
+  color: #fff9f2;
+  width: 100%;
+  margin: 0 auto 24px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(40px, 5.4vw, 82px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -.04em;
+  text-align: center;
+  text-wrap: balance;
+  text-shadow: 0 3px 24px #0005;
+}
+.hero .hero-slogan em { color: #ffd59b; font-style: italic; white-space: normal; }
 .hero .hero-slogan em::after { content: none; }
-.hero .hero-description { color: #fff8ef; margin: 0 0 26px; text-shadow: 0 1px 8px #0007; }
-.hero .hero-actions { justify-content: flex-start; }
+.hero .hero-description { max-width: 630px; color: #fff8ef; margin: 0 auto 30px; font-size: clamp(15px, 1.35vw, 18px); line-height: 1.75; text-shadow: 0 1px 8px #0007; text-align: center; }
+.hero .hero-actions { justify-content: center; align-items: center; }
 .hero .hero-media { position: absolute; inset: 0; width: 100%; max-width: none; height: 100%; z-index: -2; padding: 0; }
 .hero-background-image { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .hero .btn-primary { color: #3b2426; background: #ffd59b; border-color: #ffd59b; }
 .hero .btn-primary:hover { color: #3b2426; background: #ffe4bc; }
 .hero .btn-secondary { color: #fff; background: #ffffff12; border-color: #ffffff85; backdrop-filter: blur(8px); }
 .hero .btn-secondary:hover { color: #fff; background: #ffffff29; }
+@media (min-width: 851px) { .hero { min-height: calc(100svh / var(--site-scale, 1) - 93px); } }
 @media (max-width: 850px) {
   .hero { min-height: calc(100svh - 81px); }
-  .hero::before { background: linear-gradient(90deg, #201d1bcc, #201d1b92); }
-  .hero .hero-content { justify-content: center; }
-  .hero .hero-copy { padding: 40px 26px; width: min(100%, 690px); }
+  .hero::before { background: radial-gradient(ellipse at center, #201d1bd1, #201d1b80); }
+  .hero .hero-copy { padding: 42px 26px; }
+  .hero .hero-slogan { font-size: clamp(36px, 7vw, 56px); }
 }
 @media (max-width: 550px) {
   .hero .hero-copy { padding: 36px 22px; }
-  .hero .headline-art { max-width: 320px; }
-  .hero .hero-actions { align-items: flex-start; }
+  .hero .hero-actions { align-items: center; }
+  .hero .hero-slogan { font-size: clamp(33px, 8.5vw, 44px); }
 }
-
-/* La portada inicial completa el espacio visible debajo del header. */
-.hero .hero-content { min-height: inherit; }
-.hero .hero-slogan { text-align: left; }
-@media (min-width: 851px) { .hero { min-height: calc(100svh / var(--site-scale, 1) - 93px); } }
-@media (max-width: 850px) { .hero { min-height: calc(100svh - 81px); } }
