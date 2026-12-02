@@ -927,3 +927,12 @@
   }
   .fair-featured-status { margin-left: 0; }
 }
+
+/* Próximas ediciones: conservar la proporción del arte promocional. */
+.fair-upcoming-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fair-upcoming-card { display: flex; flex-direction: column; }
+.fair-upcoming-photo { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: #fff9f2; }
+.fair-upcoming-copy { flex: 1; display: flex; flex-direction: column; align-items: flex-start; }
+.fair-upcoming-copy .fair-upcoming-description { display: block; line-height: 1.7; margin-bottom: 18px; }
+.fair-upcoming-copy .fair-text-link { margin-top: auto; }
+@media (max-width: 590px) { .fair-upcoming-grid { grid-template-columns: 1fr; } }
