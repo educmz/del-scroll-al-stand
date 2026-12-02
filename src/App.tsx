@@ -1,4 +1,6 @@
+import { pageHref, currentRoute } from './routing'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import type { MouseEvent } from 'react'
 import AboutUs from './AboutUs'
 import TitleRays from './TitleRays'
 import SectionEyebrow from './SectionEyebrow'
@@ -21,25 +23,6 @@ const navigation = [
   { label: 'Planes y precios', href: '#planes' },
   { label: 'Nosotros', href: '#sobre-nosotros' },
 ]
-
-// Silueta trazada a partir de la referencia; mantiene el mismo perfil en cualquier tamaño.
-const feriaBlobPath = `M 401 19
-C 447 13, 503 34, 568 70
-C 634 106, 680 159, 705 211
-C 722 247, 729 289, 727 332
-C 723 372, 705 417, 670 454
-C 638 491, 600 508, 557 508
-C 511 508, 473 487, 426 472
-C 376 454, 334 451, 300 464
-C 262 478, 218 507, 161 517
-C 102 528, 60 517, 36 490
-C 9 460, 13 415, 24 368
-C 36 321, 49 288, 46 251
-C 44 208, 31 171, 36 139
-C 40 109, 64 82, 94 77
-C 129 68, 174 78, 213 74
-C 260 57, 312 21, 401 19 Z`
-
 
 const benefits = [
   {
@@ -210,7 +193,7 @@ function HangingBrand() {
   return (
     <div className="brand-hanger">
       <motion.a
-        href="#inicio"
+        href={pageHref('#inicio')}
         className="brand brand-hanging-sign"
         aria-label="Del Scroll al Stand — Inicio"
         style={{ rotateX: pitch, boxShadow: signShadow }}
@@ -241,7 +224,7 @@ function App() {
   const [testimonialRepeatCount, setTestimonialRepeatCount] = useState(
     () => Math.max(2, Math.ceil(window.innerWidth / 900) + 1),
   )
-  const [currentHash, setCurrentHash] = useState(() => window.location.hash)
+  const [currentHash, setCurrentHash] = useState(currentRoute)
   const [navPill, setNavPill] = useState<{ left: number; top: number; width: number; height: number } | null>(null)
   const navRef = useRef<HTMLElement | null>(null)
   const processGridRef = useRef<HTMLDivElement | null>(null)
@@ -291,7 +274,7 @@ function App() {
 
     const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>('.nav-link'))
     const updatePill = () => {
-      const link = links.find((item) => item.getAttribute('href') === activeHref)
+      const link = links.find((item) => item.getAttribute('href') === pageHref(activeHref))
       if (!link || link.offsetWidth === 0 || link.offsetHeight === 0) {
         setNavPill(null)
         return
@@ -328,13 +311,87 @@ function App() {
   }, [activeHref, menuOpen])
 
   useEffect(() => {
+    const syncRoute = () => {
+      setCurrentHash(currentRoute())
+      setMenuOpen(false)
+      window.scrollTo({ top: 0, behavior: 'instant' })
+    }
     const onHashChange = () => {
-      setCurrentHash(window.location.hash)
+      setCurrentHash(currentRoute())
       setMenuOpen(false)
     }
+    window.addEventListener('popstate', syncRoute)
     window.addEventListener('hashchange', onHashChange)
-    return () => window.removeEventListener('hashchange', onHashChange)
+    return () => {
+      window.removeEventListener('popstate', syncRoute)
+      window.removeEventListener('hashchange', onHashChange)
+    }
   }, [])
+
+  // Las URL siguen siendo enlaces reales para SEO y para abrir en otra pestaña.
+  // En clics normales mantenemos el header montado para animar su indicador.
+  function navigateTab(event: MouseEvent<HTMLAnchorElement>, href: string) {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    const target = new URL(pageHref(href), window.location.origin)
+    if (target.href !== window.location.href) {
+      window.history.pushState(null, '', target.href)
+    }
+    setCurrentHash(href)
+    setMenuOpen(false)
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }
+
+  useEffect(() => {
+    const titles: Record<string, string> = {
+      '#inicio': 'Ferias para emprendedores en Lima | Del Scroll al Stand',
+      '#proximas-ferias': 'Próximas ferias en Lima | Del Scroll al Stand',
+      '#emprendedores': 'Ferias para marcas y emprendedores | Del Scroll al Stand',
+      '#planes': 'Planes de stands y postulación | Del Scroll al Stand',
+      '#sobre-nosotros': 'Nuestra historia | Del Scroll al Stand',
+    }
+    const descriptions: Record<string, string> = {
+      '#inicio': 'Descubre ferias temáticas en Lima, conecta con marcas locales y postula tu emprendimiento para vender tus productos en un stand.',
+      '#proximas-ferias': 'Conoce las próximas ferias de Del Scroll al Stand, sus fechas, ubicaciones y oportunidades para visitantes y emprendedores locales.',
+      '#emprendedores': 'Lleva tu emprendimiento del mundo digital al presencial. Descubre cómo participar, conectar con clientes y dar visibilidad a tu marca en Lima.',
+      '#planes': 'Compara los planes de stands, descubre sus beneficios y completa tu postulación para participar en las ferias de Del Scroll al Stand.',
+      '#sobre-nosotros': 'Conoce Del Scroll al Stand, una iniciativa que conecta emprendimientos locales con nuevas oportunidades a través de ferias temáticas en Lima.',
+    }
+    const images: Record<string, string> = {
+      '#inicio': 'feria-portada.png',
+      '#proximas-ferias': 'ferias-portada-nueva.jpg',
+      '#emprendedores': 'emprendedores-portada.jpg',
+      '#planes': 'planes-portada.jpg',
+      '#sobre-nosotros': 'sobre-nosotros-portada.png',
+    }
+    const url = new URL(pageHref(activeHref), window.location.origin).href
+    const image = new URL(baseUrl + 'images/' + images[activeHref], window.location.origin).href
+    const title = titles[activeHref]
+    const description = descriptions[activeHref]
+    document.title = title
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', url)
+    for (const [selector, value] of [
+      ['meta[name="description"]', description],
+      ['meta[property="og:title"]', title],
+      ['meta[property="og:description"]', description],
+      ['meta[property="og:url"]', url],
+      ['meta[property="og:image"]', image],
+      ['meta[name="twitter:title"]', title],
+      ['meta[name="twitter:description"]', description],
+      ['meta[name="twitter:image"]', image],
+    ]) document.querySelector(selector)?.setAttribute('content', value)
+    const structuredData = document.querySelector('script[type="application/ld+json"]')
+    if (structuredData?.textContent) {
+      try {
+        const data = JSON.parse(structuredData.textContent)
+        const page = data['@graph']?.find((entry: { '@type': string }) => entry['@type'] === 'WebPage')
+        if (page) {
+          Object.assign(page, { '@id': url, url, name: title, description })
+          structuredData.textContent = JSON.stringify(data)
+        }
+      } catch { /* conservar el marcado original si no es válido */ }
+    }
+  }, [activeHref])
 
   useEffect(() => {
     if (currentHash === '#planes-postular') {
@@ -380,17 +437,17 @@ function App() {
             {navigation.map((item) => (
               <a
                 key={item.label}
-                href={item.href}
+                href={pageHref(item.href)}
                 className={`nav-link ${item.href === activeHref ? 'is-active' : ''}`}
                 aria-current={item.href === activeHref ? 'page' : undefined}
-                onClick={() => setMenuOpen(false)}
+                onClick={(event) => navigateTab(event, item.href)}
               >
                 {item.label}
               </a>
             ))}
             <a
               className="mobile-participate"
-              href={participateHref}
+              href={participateHref.startsWith('#') ? pageHref(participateHref) : participateHref}
               onClick={(event) => {
                 setMenuOpen(false)
                 if (isPlans) {
@@ -406,7 +463,7 @@ function App() {
 
           <a
             className="header-cta"
-            href={participateHref}
+            href={participateHref.startsWith('#') ? pageHref(participateHref) : participateHref}
             onClick={(event) => {
               if (isPlans) {
                 event.preventDefault()
@@ -470,11 +527,11 @@ function App() {
                 </p>
 
                 <div className="hero-actions">
-                  <a className="btn btn-primary" href="#participar">
+                  <a className="btn btn-primary" href={pageHref('#participar')}>
                     Participar en una feria
                     <ArrowUpRight aria-hidden="true" size={20} strokeWidth={2.4} />
                   </a>
-                  <a className="btn btn-secondary" href="#sobre-nosotros">
+                  <a className="btn btn-secondary" href={pageHref('#sobre-nosotros')}>
                     <CirclePlay aria-hidden="true" size={21} strokeWidth={2.1} />
                     Conoce el proyecto
                   </a>
@@ -483,33 +540,13 @@ function App() {
             </div>
 
             <div className="hero-media">
-              <div className="hero-photo-frame">
-                <svg
-                  className="hero-photo-svg"
-                  viewBox="0 0 738 547"
-                  xmlns="http://www.w3.org/2000/svg"
-                  role="img"
-                  aria-label="Feria Del Scroll al Stand con emprendedores y visitantes"
-                >
-                  <defs>
-                    <clipPath id="feria-photo-clip">
-                      <path d={feriaBlobPath} />
-                    </clipPath>
-                  </defs>
-                  <g className="hero-photo-depth">
-                    <path d={feriaBlobPath} fill="white" />
-                    <image
-                      href={`${baseUrl}images/feria-portada.png`}
-                      x="0"
-                      y="0"
-                      width="738"
-                      height="547"
-                      preserveAspectRatio="xMidYMid slice"
-                      clipPath="url(#feria-photo-clip)"
-                    />
-                  </g>
-                </svg>
-              </div>
+              <img
+                className="hero-background-image"
+                src={`${baseUrl}images/feria-portada.png`}
+                alt="Feria Del Scroll al Stand con emprendedores y visitantes"
+                fetchPriority="high"
+                decoding="async"
+              />
             </div>
           </div>
         </section>
@@ -681,7 +718,7 @@ function App() {
             <h2 id="join-title">¿Listo para llevar tu marca del scroll al stand?</h2>
             <p>Sé parte de nuestras próximas ferias y conecta con más personas en el mundo real.</p>
           </div>
-          <a className="join-cta" href="#planes-postular">
+          <a className="join-cta" href={pageHref('#planes-postular')}>
             <Store aria-hidden="true" size={25} strokeWidth={1.9} />
             <span>Quiero participar ahora</span>
             <ArrowUpRight className="join-cta-arrow" aria-hidden="true" size={19} strokeWidth={2.2} />
@@ -708,11 +745,11 @@ function App() {
 
           <nav className="footer-column" aria-label="Enlaces">
             <h3>Enlaces</h3>
-            <a href="#inicio">Inicio</a>
-            <a href="#proximas-ferias">Ferias</a>
-            <a href="#preguntas-frecuentes">Preguntas frecuentes</a>
-            <a href="#planes">Planes y precios</a>
-            <a href="#emprendedores">Emprendedores</a>
+            <a href={pageHref('#inicio')}>Inicio</a>
+            <a href={pageHref('#proximas-ferias')}>Ferias</a>
+            <a href={pageHref('#preguntas-frecuentes')}>Preguntas frecuentes</a>
+            <a href={pageHref('#planes')}>Planes y precios</a>
+            <a href={pageHref('#emprendedores')}>Emprendedores</a>
           </nav>
 
           <div className="footer-column footer-contact" aria-label="Contacto">
@@ -723,8 +760,8 @@ function App() {
 
           <nav className="footer-column" aria-label="Sobre nosotros">
             <h3>Sobre nosotros</h3>
-            <a href="#sobre-nosotros">Nuestra historia</a>
-            <a href="#planes-postular">Postula tu marca</a>
+            <a href={pageHref('#sobre-nosotros')}>Nuestra historia</a>
+            <a href={pageHref('#planes-postular')}>Postula tu marca</a>
           </nav>
 
           <div className="footer-socials">

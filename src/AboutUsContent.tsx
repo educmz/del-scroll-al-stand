@@ -1,3 +1,4 @@
+import { pageHref } from './routing'
 import { ArrowUpRight, Camera, Gem, Handshake, Heart, ShieldCheck, Sparkles, Store, Target, UsersRound, TrendingUp } from 'lucide-react'
 import SectionEyebrow from './SectionEyebrow'
 import TitleRays from './TitleRays'
@@ -192,7 +193,7 @@ export default function AboutUsContent() {
             </div>
           </div>
           <p>Crear espacios donde las ideas digitales se conviertan en experiencias reales, acercando productos únicos, talento local y una comunidad que valora lo nuestro.</p>
-          <a href="#proximas-ferias" className="about-purpose-link">
+          <a href={pageHref('#proximas-ferias')} className="about-purpose-link">
             Descubre nuestras próximas ferias
             <ArrowUpRight size={19} strokeWidth={2.2} aria-hidden="true" />
           </a>

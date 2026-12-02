@@ -1,3 +1,4 @@
+import { pageHref } from './routing'
 import { useState } from 'react'
 import {
   ArrowLeft, ArrowRight, ArrowUpRight, CalendarDays, Camera,
@@ -296,7 +297,8 @@ function UpcomingEditionCard({ fair }: { fair: Fair }) {
         {typeof fair.applicationsOpen === 'boolean' && <span className="fair-card-status">{fairApplicationStatus(fair)}</span>}
         <h3>{fair.name}</h3>
         <p><CalendarDays size={17} aria-hidden="true" />{fair.dates}</p>
-        <p><MapPin size={17} aria-hidden="true" />{fair.venue}, {fair.district}</p>
+        {(fair.venue || fair.district) && <p><MapPin size={17} aria-hidden="true" />{[fair.venue, fair.district].filter(Boolean).join(', ')}</p>}
+        {fair.description && <p className="fair-upcoming-description">{fair.description}</p>}
         <a href={fairApplicationHref(fair)} className="fair-text-link">
           Solicitar participación <ArrowRight size={17} aria-hidden="true" />
         </a>
@@ -358,7 +360,7 @@ function PastEditionDetail({ id }: { id: string }) {
     return (
       <main className="upcoming-fairs-page fair-detail-view">
         <div className="fair-detail-page-content">
-          <a className="fair-back-link" href="#ferias-anteriores"><ArrowLeft size={18} aria-hidden="true" /> Volver a ferias pasadas</a>
+          <a className="fair-back-link" href={pageHref('#ferias-anteriores')}><ArrowLeft size={18} aria-hidden="true" /> Volver a ferias pasadas</a>
           <h1>Esta edición no está disponible</h1>
           <p>Quizá el enlace cambió. Puedes volver al catálogo de ferias anteriores.</p>
         </div>
@@ -369,7 +371,7 @@ function PastEditionDetail({ id }: { id: string }) {
   return (
     <main className="upcoming-fairs-page fair-detail-view">
       <div className="fair-detail-page-content">
-        <a href="#ferias-anteriores" className="fair-back-link"><ArrowLeft size={18} aria-hidden="true" /> Volver a ferias pasadas</a>
+        <a href={pageHref('#ferias-anteriores')} className="fair-back-link"><ArrowLeft size={18} aria-hidden="true" /> Volver a ferias pasadas</a>
         <div className="fair-detail-page-hero">
           <div>
             <span className="fair-mini-label">{edition.isSample ? 'FICHA DEMOSTRATIVA · NO ES UN EVENTO REAL' : 'EDICIÓN ANTERIOR'}</span>
@@ -405,7 +407,7 @@ function PastEditionDetail({ id }: { id: string }) {
             </div>
           )}
         </section>
-        <a href="#ferias-anteriores" className="fair-back-bottom">Explorar otras ferias <ArrowRight size={19} aria-hidden="true" /></a>
+        <a href={pageHref('#ferias-anteriores')} className="fair-back-bottom">Explorar otras ferias <ArrowRight size={19} aria-hidden="true" /></a>
       </div>
     </main>
   )
@@ -420,7 +422,6 @@ export default function UpcomingFairs({ selectedEditionId = null }: { selectedEd
         <PageHero
           id="fair-main-title"
         variant="fairs"
-        eyebrow="ENCUENTROS QUE INSPIRAN"
           compactTitle
           hideDecorations
           title={<><span>Vive</span><em>nuestras fiestas</em></>}
@@ -432,7 +433,7 @@ export default function UpcomingFairs({ selectedEditionId = null }: { selectedEd
               <a className="page-hero__button page-hero__button--primary" href="#feria-detalles">
                 Ver próxima feria
               </a>
-              <a className="page-hero__button page-hero__button--secondary" href="#planes-postular">
+              <a className="page-hero__button page-hero__button--secondary" href={pageHref('#planes-postular')}>
                 Quiero participar
               </a>
             </>
@@ -441,12 +442,7 @@ export default function UpcomingFairs({ selectedEditionId = null }: { selectedEd
       </div>
 
       <div className="fair-content">
-        <nav className="fair-quick-nav" aria-label="Explorar ferias">
-          <a href="#feria-detalles">Feria Navideña 2026</a>
-          <a href="#proximas-ediciones">Próximas ferias</a>
-          {pastEditions.length > 0 && <a href="#ferias-anteriores">Ferias pasadas</a>}
-        </nav>
-
+        
         <section className="fair-featured-section" id="feria-detalles" aria-labelledby="fair-details-title">
           <FairHeading
             eyebrow="NUESTRA PRÓXIMA EDICIÓN"
@@ -477,7 +473,7 @@ export default function UpcomingFairs({ selectedEditionId = null }: { selectedEd
             eyebrow="LO QUE VIENE"
             title="Próximas ferias"
             id="fair-next-title"
-            description="Las próximas ediciones de Del Scroll al Stand se anunciarán aquí con todos sus detalles."
+            description="Descubre las próximas ediciones de Del Scroll al Stand y elige en cuál quieres participar."
           />
           {upcomingFairs.length ? (
             <div className="fair-upcoming-grid">

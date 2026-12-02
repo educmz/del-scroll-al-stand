@@ -292,7 +292,6 @@ export default function StandPlans() {
       <PageHero
         id="plans-main-title"
         variant="plans"
-        eyebrow="ENCUENTRA TU ESPACIO"
         compactTitle
         hideDecorations
         title={<><span>Planes y</span><em>precios</em></>}

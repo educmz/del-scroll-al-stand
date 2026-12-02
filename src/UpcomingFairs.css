@@ -25,7 +25,6 @@
 
 /* El material gráfico navideño existente tiene una composición panorámica. */
 .upcoming-fairs-page .page-hero__image { object-position: 80% center; }
-.upcoming-fairs-page .page-hero__description { max-width: 465px; }
 .fair-hero-facts {
   display: flex;
   flex-wrap: wrap;
@@ -839,16 +838,6 @@
 
 
 /* Portada general de Ferias: sin badge ni ornamentos, reutiliza la cabecera compartida. */
-.upcoming-fairs-page #feria-destacada .page-hero__title {
-  font-size: clamp(34px, 3.2vw, 50px);
-  line-height: 1.1;
-  letter-spacing: -.035em;
-}
-.upcoming-fairs-page #feria-destacada .page-hero__description {
-  max-width: 410px;
-  margin-top: 17px;
-}
-.upcoming-fairs-page #feria-destacada .page-hero__actions { margin-top: 20px; }
 .upcoming-fairs-page #feria-destacada .page-hero__image { object-position: center; }
 
 /* La gráfica navideña pasa a la ficha de la feria principal. */
@@ -891,39 +880,24 @@
   font-size: 11px;
   font-weight: 700;
 }
-@media (max-width: 980px) {
-  .upcoming-fairs-page #feria-destacada .page-hero__title {
-    font-size: clamp(29px, 3.5vw, 39px);
-  }
-  .upcoming-fairs-page #feria-destacada .page-hero__description {
-    font-size: 14px;
-  }
-}
-@media (max-width: 740px) {
-  .upcoming-fairs-page #feria-destacada .page-hero__title {
-    font-size: clamp(38px, 7.4vw, 52px);
-  }
-  .upcoming-fairs-page #feria-destacada .page-hero__copy {
-    min-height: 345px;
-    padding-block: 28px;
-  }
-
-}
 @media (max-width: 480px) {
-  .upcoming-fairs-page #feria-destacada .page-hero__title {
-    font-size: clamp(33px, 8.8vw, 43px);
-  }
-  .upcoming-fairs-page #feria-destacada .page-hero__description {
-    font-size: 13px;
-  }
-  .upcoming-fairs-page #feria-destacada .page-hero__copy {
-    min-height: 370px;
-    padding-inline: 18px;
-  }
   .fair-featured-banner figcaption {
     align-items: flex-start;
     flex-direction: column;
     padding: 14px 16px;
   }
   .fair-featured-status { margin-left: 0; }
+}
+
+/* Próximas ediciones: listado editorial con imagen a la izquierda. */
+.fair-upcoming-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.fair-upcoming-card { display: grid; grid-template-columns: minmax(0, 42%) minmax(0, 58%); align-items: center; }
+.fair-upcoming-photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: #fff9f2; align-self: center; }
+.fair-upcoming-copy { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: clamp(24px, 3.2vw, 48px); }
+.fair-upcoming-copy h3 { font-size: clamp(23px, 2.4vw, 34px); }
+.fair-upcoming-copy .fair-upcoming-description { display: block; line-height: 1.75; font-size: 14px; margin-bottom: 18px; }
+.fair-upcoming-copy .fair-text-link { margin-top: 8px; }
+@media (max-width: 700px) {
+  .fair-upcoming-card { grid-template-columns: minmax(0, 1fr); }
+  .fair-upcoming-copy { padding: 23px; }
 }

@@ -372,112 +372,97 @@
 }
 
 
-/* Portadas permanentes: una familia editorial, cuatro composiciones.
-   La gráfica de cada feria se mantiene independiente de estas portadas. */
+/* Portadas permanentes: fotografía de extremo a extremo y texto superpuesto. */
 .page-hero:is(.page-hero--fairs, .page-hero--entrepreneurs, .page-hero--plans, .page-hero--about) {
-  --hero-ink: #392831;
-  --hero-accent: #a52e49;
-  --hero-muted: #69545c;
-  width: min(calc(100% - 64px), 1440px);
-  min-height: 0;
-  margin: clamp(28px, 3vw, 48px) auto 0;
+  --hero-tint: 30, 27, 26;
+  --hero-highlight: #ffd59b;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: clamp(390px, 35vw, 540px);
+  margin: 0;
   padding: 0;
-  gap: 0;
-  align-items: stretch;
-  background: #fff9f1;
-  border: 1px solid #ead8cc;
-  border-radius: 28px;
-  box-shadow: 0 12px 32px #5733280a;
+  border: 0;
+  border-radius: 0;
+  background: rgb(var(--hero-tint));
 }
-.page-hero:is(.page-hero--fairs, .page-hero--entrepreneurs, .page-hero--plans, .page-hero--about) .page-hero__copy {
-  align-items: flex-start;
-  text-align: left;
+.page-hero--entrepreneurs { --hero-tint: 28, 32, 29; --hero-highlight: #f2ebd8; }
+.page-hero--plans { --hero-tint: 34, 30, 27; --hero-highlight: #ffe0ac; }
+.page-hero--about { --hero-tint: 32, 28, 31; --hero-highlight: #f8dfd5; }
+.page-hero:not(.page-hero--campaign) .page-hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
   min-height: 0;
-  padding: clamp(32px, 4vw, 66px);
+  margin: 0;
+  border-radius: 0;
+  background: rgb(var(--hero-tint));
 }
-.page-hero:is(.page-hero--fairs, .page-hero--entrepreneurs, .page-hero--plans, .page-hero--about) .page-hero__badge {
+.page-hero:not(.page-hero--campaign) .page-hero__image {
+  object-fit: cover;
+  object-position: center;
+  filter: none;
+}
+.page-hero:not(.page-hero--campaign)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(var(--hero-tint), .80) 0%, rgba(var(--hero-tint), .68) 32%, rgba(var(--hero-tint), .19) 70%, rgba(var(--hero-tint), .04) 100%);
+}
+.page-hero:not(.page-hero--campaign) .page-hero__copy {
+  align-items: flex-start;
+  width: min(100%, 1440px);
+  min-height: 0;
+  padding: clamp(40px, 5vw, 76px) clamp(28px, 7vw, 105px);
+  margin: 0 auto;
+  text-align: left;
+}
+.page-hero:not(.page-hero--campaign) .page-hero__badge {
   justify-content: flex-start;
-  margin: 0 0 16px;
+  margin: 0 0 14px;
   padding: 0;
   background: none;
-  color: var(--hero-accent);
+  color: var(--hero-highlight);
   box-shadow: none;
   transform: none;
-  text-align: left;
-  font: 700 11px/1.5 'Poppins', sans-serif;
+  font: 700 12px/1.5 'Poppins', sans-serif;
   letter-spacing: .12em;
-  text-transform: uppercase;
 }
-.page-hero:is(.page-hero--fairs, .page-hero--entrepreneurs, .page-hero--plans, .page-hero--about) .page-hero__title {
-  font: 700 clamp(38px, 4vw, 62px)/1.04 Georgia, 'Times New Roman', serif;
-  letter-spacing: -.045em;
+.page-hero:not(.page-hero--campaign) .page-hero__headline { width: min(100%, 640px); min-height: 2.1em; }
+.page-hero:not(.page-hero--campaign) .page-hero__title {
+  font: 700 clamp(40px, 4.7vw, 70px)/1.05 Georgia, 'Times New Roman', serif;
+  letter-spacing: -.035em;
+  text-shadow: 0 2px 18px #0003;
   text-wrap: balance;
 }
-.page-hero:is(.page-hero--fairs, .page-hero--entrepreneurs, .page-hero--plans, .page-hero--about) .page-hero__title > span { color: var(--hero-ink); }
-.page-hero:is(.page-hero--fairs, .page-hero--entrepreneurs, .page-hero--plans, .page-hero--about) .page-hero__title > em { color: var(--hero-accent); font-style: italic; }
-.page-hero:is(.page-hero--fairs, .page-hero--entrepreneurs, .page-hero--plans, .page-hero--about) .page-hero__description {
-  color: var(--hero-muted);
-  margin-top: 12px;
-  font-size: clamp(14px, 1.15vw, 16px);
+.page-hero:not(.page-hero--campaign) .page-hero__title > span { color: #fffaf3; }
+.page-hero:not(.page-hero--campaign) .page-hero__title > em { color: var(--hero-highlight); font-style: italic; }
+.page-hero:not(.page-hero--campaign) .page-hero__description {
+  max-width: 490px;
+  color: #fffaf3;
+  font-size: clamp(14px, 1.2vw, 17px);
   line-height: 1.7;
+  margin-top: 12px;
+  text-shadow: 0 1px 8px #0007;
 }
-.page-hero:is(.page-hero--fairs, .page-hero--entrepreneurs, .page-hero--plans, .page-hero--about) .page-hero__actions { justify-content: flex-start; margin-top: 24px; }
-.page-hero:is(.page-hero--fairs, .page-hero--entrepreneurs, .page-hero--plans, .page-hero--about) .page-hero__button--primary {
-  color: #fff; background: var(--hero-accent); border-color: var(--hero-accent); box-shadow: none;
-}
-.page-hero:is(.page-hero--fairs, .page-hero--entrepreneurs, .page-hero--plans, .page-hero--about) .page-hero__button--primary:hover { filter: brightness(.91); }
-.page-hero:is(.page-hero--fairs, .page-hero--entrepreneurs, .page-hero--plans, .page-hero--about) .page-hero__button--secondary {
-  color: var(--hero-ink); background: transparent; border-color: #bda9a4;
-}
-.page-hero:is(.page-hero--fairs, .page-hero--entrepreneurs, .page-hero--plans, .page-hero--about) .page-hero__button--secondary:hover { background: #ffffffb0; color: var(--hero-ink); }
-.page-hero:is(.page-hero--fairs, .page-hero--entrepreneurs, .page-hero--plans, .page-hero--about) .page-hero__media { border-radius: 0; min-height: 320px; height: auto; }
-/* Ferias: introducción clara y neutra, separada de la campaña de temporada. */
-.page-hero.page-hero--fairs { grid-template-columns: minmax(0, 44%) minmax(0, 56%); }
-.page-hero--fairs .page-hero__media { margin: 16px 16px 16px 0; border-radius: 18px !important; }
-/* Emprendedores: fotografía protagonista a la izquierda y panel verde. */
-.page-hero.page-hero--entrepreneurs {
-  --hero-accent: #27634f;
-  --hero-ink: #223e35;
-  --hero-muted: #405b51;
-  grid-template-columns: minmax(0, 54%) minmax(0, 46%);
-  background: #e8f0e5;
-  border-color: #cddfd0;
-}
-.page-hero--entrepreneurs .page-hero__media { grid-column: 1; grid-row: 1; }
-.page-hero--entrepreneurs .page-hero__copy { grid-column: 2; grid-row: 1; }
-/* Planes: encabezado de servicio más compacto, imagen panorámica. */
-.page-hero.page-hero--plans {
-  --hero-accent: #9c6721;
-  --hero-ink: #4b3424;
-  --hero-muted: #6b5949;
-  grid-template-columns: minmax(0, 48%) minmax(0, 52%);
-  background: #fff7e7;
-  border-color: #eedbc0;
-}
-.page-hero--plans .page-hero__media { margin: 22px 22px 22px 0; min-height: 245px !important; border-radius: 14px !important; }
-.page-hero--plans .page-hero__image { object-position: 78% center; }
-/* Nosotros: portada narrativa, texto centrado y fotografía ancha debajo. */
-.page-hero.page-hero--about {
-  --hero-accent: #a13a50;
-  grid-template-columns: minmax(0, 1fr);
-  background: #fff9f2;
-}
-.page-hero--about .page-hero__copy { align-items: center !important; text-align: center !important; padding: clamp(28px, 3.6vw, 50px) 28px !important; }
-.page-hero--about .page-hero__title > :is(span, em) { display: inline; }
-.page-hero--about .page-hero__title > em::before { content: ' '; }
-.page-hero--about .page-hero__description { max-width: 580px; }
-.page-hero--about .page-hero__actions { justify-content: center !important; }
-.page-hero--about .page-hero__media { margin: 0 16px 16px; min-height: 0 !important; aspect-ratio: 3 / 1; border-radius: 16px !important; }
-@media (max-width: 980px) {
-  .page-hero:is(.page-hero--fairs, .page-hero--entrepreneurs, .page-hero--plans, .page-hero--about) { width: calc(100% - 40px); }
-  .page-hero:is(.page-hero--fairs, .page-hero--entrepreneurs, .page-hero--plans, .page-hero--about) .page-hero__copy { padding: 30px; }
-  .page-hero:is(.page-hero--fairs, .page-hero--entrepreneurs, .page-hero--plans, .page-hero--about) .page-hero__title { font-size: clamp(34px, 4.5vw, 48px); }
-}
+.page-hero:not(.page-hero--campaign) .page-hero__actions { justify-content: flex-start; margin-top: 23px; }
+.page-hero:not(.page-hero--campaign) .page-hero__button--primary { color: #3b2426; background: #ffd59b; border-color: #ffd59b; }
+.page-hero:not(.page-hero--campaign) .page-hero__button--primary:hover { background: #ffe4bc; border-color: #ffe4bc; }
+.page-hero:not(.page-hero--campaign) .page-hero__button--secondary { color: #fff; background: #ffffff12; border-color: #ffffff85; backdrop-filter: blur(8px); }
+.page-hero:not(.page-hero--campaign) .page-hero__button--secondary:hover { background: #ffffff29; color: #fff; }
+.page-hero.page-hero--about::before { background: linear-gradient(0deg, rgba(var(--hero-tint), .72), rgba(var(--hero-tint), .54) 60%, rgba(var(--hero-tint), .28)); }
+.page-hero.page-hero--about .page-hero__copy { align-items: center; text-align: center; }
+.page-hero.page-hero--about .page-hero__actions { justify-content: center; }
 @media (max-width: 740px) {
-  .page-hero:is(.page-hero--fairs, .page-hero--entrepreneurs, .page-hero--plans, .page-hero--about) { width: calc(100% - 28px); margin-top: 22px; border-radius: 20px; display: flex; flex-direction: column; }
-  .page-hero:is(.page-hero--fairs, .page-hero--entrepreneurs, .page-hero--plans, .page-hero--about) .page-hero__copy { padding: 29px 23px; min-height: 0; }
-  .page-hero:is(.page-hero--fairs, .page-hero--entrepreneurs, .page-hero--plans, .page-hero--about) .page-hero__title { font-size: clamp(34px, 8vw, 48px); }
-  .page-hero:is(.page-hero--fairs, .page-hero--entrepreneurs, .page-hero--plans, .page-hero--about) .page-hero__media { flex: 0 0 auto; width: auto; height: auto; min-height: 0 !important; aspect-ratio: 16 / 10; margin: 0 12px 12px; border-radius: 13px !important; }
-  .page-hero--entrepreneurs .page-hero__media { order: -1; margin: 12px 12px 0 !important; }
-  .page-hero--about .page-hero__media { aspect-ratio: 16 / 9 !important; }
+  .page-hero:is(.page-hero--fairs, .page-hero--entrepreneurs, .page-hero--plans, .page-hero--about) { min-height: 390px; justify-content: center; }
+  .page-hero:not(.page-hero--campaign)::before { background: linear-gradient(90deg, rgba(var(--hero-tint), .80), rgba(var(--hero-tint), .57)); }
+  .page-hero:not(.page-hero--campaign) .page-hero__copy { padding: 40px 26px; min-height: 0; }
+  .page-hero:not(.page-hero--campaign) .page-hero__title { font-size: clamp(37px, 8vw, 50px); }
+  .page-hero:not(.page-hero--campaign) .page-hero__actions { width: auto; }
+}
+@media (max-width: 420px) {
+  .page-hero:not(.page-hero--campaign) .page-hero__actions { width: 100%; }
 }
