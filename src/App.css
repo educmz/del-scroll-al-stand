@@ -18,6 +18,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 120px;
 }
 
 body {
@@ -46,7 +47,8 @@ button:focus-visible {
 .topbar {
   --header-ink: #35242d;
   --header-rose: #95233d;
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 30;
   min-height: 92px;
   background: linear-gradient(115deg, #fffefa 0%, #fff8ef 60%, #fffaf6 100%);
@@ -284,6 +286,7 @@ button:focus-visible {
 }
 
 @media (max-width: 850px) {
+  html { scroll-padding-top: 105px; }
   .topbar,
   .topbar-content { min-height: 80px; }
   .brand-hanger {
