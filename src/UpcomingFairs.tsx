@@ -422,7 +422,6 @@ export default function UpcomingFairs({ selectedEditionId = null }: { selectedEd
         <PageHero
           id="fair-main-title"
         variant="fairs"
-        eyebrow="ENCUENTROS QUE INSPIRAN"
           compactTitle
           hideDecorations
           title={<><span>Vive</span><em>nuestras fiestas</em></>}
@@ -443,12 +442,7 @@ export default function UpcomingFairs({ selectedEditionId = null }: { selectedEd
       </div>
 
       <div className="fair-content">
-        <nav className="fair-quick-nav" aria-label="Explorar ferias">
-          <a href="#feria-detalles">Feria Navideña 2026</a>
-          <a href="#proximas-ediciones">Próximas ferias</a>
-          {pastEditions.length > 0 && <a href={pageHref('#ferias-anteriores')}>Ferias pasadas</a>}
-        </nav>
-
+        
         <section className="fair-featured-section" id="feria-detalles" aria-labelledby="fair-details-title">
           <FairHeading
             eyebrow="NUESTRA PRÓXIMA EDICIÓN"
