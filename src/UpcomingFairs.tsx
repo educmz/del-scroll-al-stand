@@ -10,7 +10,7 @@ import PageHero from './PageHero'
 import TitleRays from './TitleRays'
 import SectionEyebrow from './SectionEyebrow'
 import {
-  featuredFair, upcomingFairs, pastEditions, samplePastEditions,
+  featuredFair, upcomingFairs, pastEditions,
   fairApplicationHref, fairApplicationStatus, getPastEditionById,
   type Fair, type PastEdition,
 } from './fairCatalog'
@@ -335,7 +335,8 @@ function PastEditionCard({ edition, index }: { edition: PastEdition; index: numb
 }
 
 function PastEditions() {
-  const editions = pastEditions.length ? pastEditions : samplePastEditions
+  if (pastEditions.length === 0) return null
+  const editions = pastEditions
   const isSampleCatalog = pastEditions.length === 0
 
   return (
@@ -361,6 +362,7 @@ function PastEditions() {
 
 function PastEditionDetail({ id }: { id: string }) {
   const edition = getPastEditionById(id)
+  if (edition?.isSample || pastEditions.length === 0) return <UpcomingFairs />
   if (!edition) {
     return (
       <main className="upcoming-fairs-page fair-detail-view">
@@ -450,7 +452,7 @@ export default function UpcomingFairs({ selectedEditionId = null }: { selectedEd
         <nav className="fair-quick-nav" aria-label="Explorar ferias">
           <a href="#feria-detalles">Feria Navideña 2026</a>
           <a href="#proximas-ediciones">Próximas ferias</a>
-          <a href="#ferias-anteriores">Ferias pasadas</a>
+          {pastEditions.length > 0 && <a href="#ferias-anteriores">Ferias pasadas</a>}
         </nav>
 
         <section className="fair-featured-section" id="feria-detalles" aria-labelledby="fair-details-title">
