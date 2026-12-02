@@ -5,7 +5,6 @@ import {
   Send, ShieldCheck, Store, Table2, UsersRound, Zap,
 } from 'lucide-react'
 import PageHero from './PageHero'
-import { featuredFair, upcomingFairs, getFairById } from './fairCatalog'
 import TitleRays from './TitleRays'
 import SectionEyebrow from './SectionEyebrow'
 import './StandPlans.css'
@@ -124,64 +123,92 @@ function JumpToForm({ children, className = '', plan }: { children: ReactNode; c
   )
 }
 
+const applicationEndpoint = import.meta.env.VITE_APPLICATION_API_URL || 'https://script.google.com/macros/s/AKfycbxcjVtIKr_xbpZ9zqNVrGWvh7C6q5HXyJWe_ThaxtUgRE2lCF6in4kweFCxVgL4UVKE/exec'
+
+const applicationFairs = [
+  { id: 'feria-navidena-2026', name: 'Feria Navideña 2026: 12 y 13 de diciembre' },
+  { id: 'feria-veraniega-2027', name: 'Feria Veraniega 2027: 15 al 17 de enero' },
+  { id: 'san-valentin-fest-2027', name: 'San Valentin Fest: 12 al 14 de febrero' },
+]
+
+const formPlanNames: Record<PlanId, string> = {
+  basico: 'Stand básico',
+  plus: 'Stand Plus',
+  premium: 'Stand Premium',
+}
+const emptyApplication = { business: '', fullName: '', whatsapp: '', email: '', description: '' }
+
 function ApplicationForm() {
   const [selectedPlan, setSelectedPlan] = useState<PlanId | ''>('')
   const [selectedFairId, setSelectedFairId] = useState(() => {
     const requestedId = new URLSearchParams(window.location.search).get('feria')
-    return getFairById(requestedId)?.id || ''
+    return applicationFairs.find(fair => fair.id === requestedId)?.id || ''
   })
   const [feedback, setFeedback] = useState('')
-  const [application, setApplication] = useState({
-    business: '',
-    fullName: '',
-    whatsapp: '',
-    email: '',
-    description: '',
-  })
-  const contactNumber = (import.meta.env.VITE_APPLICATION_WHATSAPP_NUMBER || '').replace(/\D/g, '')
+  const [application, setApplication] = useState(emptyApplication)
+  const [submitting, setSubmitting] = useState(false)
+  const [website, setWebsite] = useState('')
+  const [uncertain, setUncertain] = useState(false)
 
   useEffect(() => {
     const onPlanChoice = (event: Event) => {
+      if (submitting || uncertain) return
       setSelectedPlan((event as CustomEvent<PlanId>).detail)
       setFeedback('')
     }
     window.addEventListener('stand-plan-choice', onPlanChoice)
     return () => window.removeEventListener('stand-plan-choice', onPlanChoice)
-  }, [])
+  }, [submitting, uncertain])
 
   const choosePlan = (plan: PlanId | '') => {
     setSelectedPlan(plan)
     setFeedback('')
   }
 
-  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    const planName = plans.find((plan) => plan.id === selectedPlan)?.name || 'Por definir'
-    const selectedFair = getFairById(selectedFairId)
-    const message = [
-      'Hola, quiero postular a Del Scroll al Stand.',
-      'Feria de interés: ' + (selectedFair?.name || 'Por definir'),
-      `Emprendimiento: ${application.business}`,
-      `Nombre: ${application.fullName}`,
-      `WhatsApp: ${application.whatsapp}`,
-      `Correo: ${application.email}`,
-      `Propuesta: ${application.description}`,
-      `Plan de interés: ${planName}`,
-    ].join('\n')
-
-    if (!contactNumber) {
-      setFeedback('El canal de recepción aún no está configurado. Tu postulación no ha sido enviada. Puedes copiar los datos para compartirlos manualmente.')
-      window.navigator.clipboard?.writeText(message).then(
-        () => setFeedback('Datos copiados. El canal de recepción aún no está configurado: tu postulación no ha sido enviada.'),
-        () => setFeedback('El canal de recepción aún no está configurado. Tu postulación no ha sido enviada.')
-      )
+    if (submitting || uncertain) return
+    const feria = applicationFairs.find(fair => fair.id === selectedFairId)?.name
+    if (!feria || website) {
+      setFeedback('Comprueba los datos de tu postulación.')
       return
     }
-
-    const whatsappWindow = window.open(`https://wa.me/${contactNumber}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer')
-    setFeedback(whatsappWindow
-      ? 'Se abrió WhatsApp con tus datos. Debes pulsar Enviar allí para completar la postulación.'
-      : 'Si WhatsApp no se abrió, comprueba que tu navegador permita ventanas emergentes. Tu postulación aún no se ha enviado.')
+    const payload = {
+      feria,
+      ...Object.fromEntries(Object.entries(application).map(([key, value]) => [key, value.trim()])),
+      plan: selectedPlan ? formPlanNames[selectedPlan] : 'Aun no lo tengo definido',
+    }
+    if (Object.values(payload).some(value => !value)) {
+      setFeedback('Completa los campos obligatorios.')
+      return
+    }
+    setSubmitting(true)
+    setFeedback('')
+    try {
+      const response = await fetch(applicationEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+        body: JSON.stringify(payload),
+        credentials: 'omit',
+        redirect: 'follow',
+      })
+      if (!response.ok) throw new Error('Respuesta no verificable')
+      const result = await response.json()
+      if (result.ok === false) {
+        setFeedback('No se pudo registrar tu postulación. Comprueba los datos e inténtalo de nuevo.')
+        return
+      }
+      if (result.ok !== true || !result.id) throw new Error('Registro no verificable')
+      setFeedback('¡Tu postulación ha sido registrada! Nuestro equipo revisará tu propuesta.')
+      setApplication(emptyApplication)
+      setSelectedFairId('')
+      setSelectedPlan('')
+    } catch {
+      setUncertain(true)
+      setFeedback('No pudimos confirmar el registro. Es posible que tu postulación haya llegado. Contacta con nuestro equipo antes de volver a enviarla para evitar duplicados.')
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (
@@ -194,14 +221,16 @@ function ApplicationForm() {
         Feria de interés
         <span className="plans-select-wrap">
           <select
+            required
+            disabled={submitting || uncertain}
             value={selectedFairId}
             onChange={(event) => {
               setSelectedFairId(event.target.value)
               setFeedback('')
             }}
           >
-            <option value="">Aún no lo sé</option>
-            {[featuredFair, ...upcomingFairs].map((fair) => (
+            <option value="">Selecciona una feria</option>
+            {applicationFairs.map((fair) => (
               <option key={fair.id} value={fair.id}>{fair.name}</option>
             ))}
           </select>
@@ -219,11 +248,11 @@ function ApplicationForm() {
       <div className="plans-input-grid">
         <label>
           <span className="plans-field-label">WhatsApp <b aria-hidden="true">*</b></span>
-          <input value={application.whatsapp} onChange={(event) => setApplication({ ...application, whatsapp: event.target.value })} required type="tel" inputMode="tel" pattern="[+0-9 ()-]{7,20}" placeholder="+51 987 654 321" autoComplete="tel" />
+          <input value={application.whatsapp} onChange={(event) => setApplication({ ...application, whatsapp: event.target.value })} required type="tel" inputMode="tel" pattern="[+0-9 \\(\\)\\-]{7,20}" placeholder="+51 987 654 321" autoComplete="tel" />
         </label>
         <label>
           <span className="plans-field-label">Correo electrónico <b aria-hidden="true">*</b></span>
-          <input value={application.email} onChange={(event) => setApplication({ ...application, email: event.target.value })} required type="email" placeholder="tuemail@ejemplo.com" autoComplete="email" />
+          <input value={application.email} onChange={(event) => setApplication({ ...application, email: event.target.value })} required type="email" maxLength={254} placeholder="tuemail@ejemplo.com" autoComplete="email" />
         </label>
       </div>
       <label>
@@ -234,10 +263,11 @@ function ApplicationForm() {
         Plan de stand de interés
         <span className="plans-select-wrap">
           <select
+            disabled={submitting || uncertain}
             value={selectedPlan}
             onChange={(event) => choosePlan(event.target.value as PlanId | '')}
           >
-            <option value="">Selecciona un plan</option>
+            <option value="">Aún no lo tengo definido</option>
             {plans.map((plan) => (
               <option key={plan.id} value={plan.id}>{plan.name} — S/ {plan.price}</option>
             ))}
@@ -245,7 +275,8 @@ function ApplicationForm() {
           <ChevronDown size={17} aria-hidden="true" />
         </span>
       </label>
-      <button type="submit" className="plans-submit"><Send size={17} aria-hidden="true" /> Enviar postulación</button>
+      <div hidden aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" value={website} onChange={event => setWebsite(event.target.value)} /></label></div>
+      <button type="submit" className="plans-submit" disabled={submitting || uncertain}><Send size={17} aria-hidden="true" /> {submitting ? 'Enviando postulación…' : 'Enviar postulación'}</button>
       {feedback && <p className="plans-form-feedback" role="status">{feedback}</p>}
     </form>
   )
