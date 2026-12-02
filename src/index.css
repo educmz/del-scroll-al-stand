@@ -12,3 +12,9 @@
   min-height: 100svh;
 }
 
+
+/* Escala fluida de escritorio: las medidas rem crecen con la pantalla,
+   sin zoom ni transformaciones globales. En móvil se respeta la escala del usuario. */
+@media (min-width: 1600px) {
+  html { font-size: clamp(100%, min(1vw, 2.1vh), 225%); }
+}

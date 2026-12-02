@@ -1,9 +1,9 @@
 /* Tres rayos apilados verticalmente junto a cada lado del título. */
 .title-rays {
   display: block;
-  width: clamp(28px, 3vw, 42px);
-  height: clamp(52px, 5.3vw, 74px);
-  flex: 0 0 clamp(28px, 3vw, 42px);
+  width: clamp(1.75rem, 3vw, 2.625rem);
+  height: clamp(3.25rem, 5.3vw, 4.625rem);
+  flex: 0 0 clamp(1.75rem, 3vw, 2.625rem);
   align-self: center;
   overflow: visible;
   fill: none;
@@ -22,9 +22,9 @@
 
 @media (max-width: 600px) {
   .title-rays {
-    width: 23px;
-    height: 44px;
-    flex-basis: 23px;
+    width: 1.4375rem;
+    height: 2.75rem;
+    flex-basis: 1.4375rem;
     stroke-width: 9;
   }
 
