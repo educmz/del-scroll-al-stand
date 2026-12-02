@@ -431,7 +431,7 @@
   font: 700 12px/1.5 'Poppins', sans-serif;
   letter-spacing: .12em;
 }
-.page-hero:not(.page-hero--campaign) .page-hero__headline { width: min(100%, 640px); }
+.page-hero:not(.page-hero--campaign) .page-hero__headline { width: min(100%, 640px); min-height: 2.1em; }
 .page-hero:not(.page-hero--campaign) .page-hero__title {
   font: 700 clamp(40px, 4.7vw, 70px)/1.05 Georgia, 'Times New Roman', serif;
   letter-spacing: -.035em;
@@ -455,8 +455,6 @@
 .page-hero:not(.page-hero--campaign) .page-hero__button--secondary:hover { background: #ffffff29; color: #fff; }
 .page-hero.page-hero--about::before { background: linear-gradient(0deg, rgba(var(--hero-tint), .72), rgba(var(--hero-tint), .54) 60%, rgba(var(--hero-tint), .28)); }
 .page-hero.page-hero--about .page-hero__copy { align-items: center; text-align: center; }
-.page-hero.page-hero--about .page-hero__title > :is(span, em) { display: inline; }
-.page-hero.page-hero--about .page-hero__title > em::before { content: ' '; }
 .page-hero.page-hero--about .page-hero__actions { justify-content: center; }
 @media (max-width: 740px) {
   .page-hero:is(.page-hero--fairs, .page-hero--entrepreneurs, .page-hero--plans, .page-hero--about) { min-height: 390px; justify-content: center; }
