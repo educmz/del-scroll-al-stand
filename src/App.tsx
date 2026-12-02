@@ -1,5 +1,6 @@
 import { pageHref, currentRoute } from './routing'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import type { MouseEvent } from 'react'
 import AboutUs from './AboutUs'
 import TitleRays from './TitleRays'
 import SectionEyebrow from './SectionEyebrow'
@@ -329,13 +330,87 @@ function App() {
   }, [activeHref, menuOpen])
 
   useEffect(() => {
+    const syncRoute = () => {
+      setCurrentHash(currentRoute())
+      setMenuOpen(false)
+      window.scrollTo({ top: 0, behavior: 'instant' })
+    }
     const onHashChange = () => {
       setCurrentHash(currentRoute())
       setMenuOpen(false)
     }
+    window.addEventListener('popstate', syncRoute)
     window.addEventListener('hashchange', onHashChange)
-    return () => window.removeEventListener('hashchange', onHashChange)
+    return () => {
+      window.removeEventListener('popstate', syncRoute)
+      window.removeEventListener('hashchange', onHashChange)
+    }
   }, [])
+
+  // Las URL siguen siendo enlaces reales para SEO y para abrir en otra pestaña.
+  // En clics normales mantenemos el header montado para animar su indicador.
+  function navigateTab(event: MouseEvent<HTMLAnchorElement>, href: string) {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    const target = new URL(pageHref(href), window.location.origin)
+    if (target.href !== window.location.href) {
+      window.history.pushState(null, '', target.href)
+    }
+    setCurrentHash(href)
+    setMenuOpen(false)
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }
+
+  useEffect(() => {
+    const titles: Record<string, string> = {
+      '#inicio': 'Ferias para emprendedores en Lima | Del Scroll al Stand',
+      '#proximas-ferias': 'Próximas ferias en Lima | Del Scroll al Stand',
+      '#emprendedores': 'Ferias para marcas y emprendedores | Del Scroll al Stand',
+      '#planes': 'Planes de stands y postulación | Del Scroll al Stand',
+      '#sobre-nosotros': 'Nuestra historia | Del Scroll al Stand',
+    }
+    const descriptions: Record<string, string> = {
+      '#inicio': 'Descubre ferias temáticas en Lima, conecta con marcas locales y postula tu emprendimiento para vender tus productos en un stand.',
+      '#proximas-ferias': 'Conoce las próximas ferias de Del Scroll al Stand, sus fechas, ubicaciones y oportunidades para visitantes y emprendedores locales.',
+      '#emprendedores': 'Lleva tu emprendimiento del mundo digital al presencial. Descubre cómo participar, conectar con clientes y dar visibilidad a tu marca en Lima.',
+      '#planes': 'Compara los planes de stands, descubre sus beneficios y completa tu postulación para participar en las ferias de Del Scroll al Stand.',
+      '#sobre-nosotros': 'Conoce Del Scroll al Stand, una iniciativa que conecta emprendimientos locales con nuevas oportunidades a través de ferias temáticas en Lima.',
+    }
+    const images: Record<string, string> = {
+      '#inicio': 'feria-portada.png',
+      '#proximas-ferias': 'ferias-portada-nueva.jpg',
+      '#emprendedores': 'emprendedores-portada.jpg',
+      '#planes': 'planes-portada.jpg',
+      '#sobre-nosotros': 'sobre-nosotros-portada.png',
+    }
+    const url = new URL(pageHref(activeHref), window.location.origin).href
+    const image = new URL(baseUrl + 'images/' + images[activeHref], window.location.origin).href
+    const title = titles[activeHref]
+    const description = descriptions[activeHref]
+    document.title = title
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', url)
+    for (const [selector, value] of [
+      ['meta[name="description"]', description],
+      ['meta[property="og:title"]', title],
+      ['meta[property="og:description"]', description],
+      ['meta[property="og:url"]', url],
+      ['meta[property="og:image"]', image],
+      ['meta[name="twitter:title"]', title],
+      ['meta[name="twitter:description"]', description],
+      ['meta[name="twitter:image"]', image],
+    ]) document.querySelector(selector)?.setAttribute('content', value)
+    const structuredData = document.querySelector('script[type="application/ld+json"]')
+    if (structuredData?.textContent) {
+      try {
+        const data = JSON.parse(structuredData.textContent)
+        const page = data['@graph']?.find((entry: { '@type': string }) => entry['@type'] === 'WebPage')
+        if (page) {
+          Object.assign(page, { '@id': url, url, name: title, description })
+          structuredData.textContent = JSON.stringify(data)
+        }
+      } catch { /* conservar el marcado original si no es válido */ }
+    }
+  }, [activeHref])
 
   useEffect(() => {
     if (currentHash === '#planes-postular') {
@@ -384,7 +459,7 @@ function App() {
                 href={pageHref(item.href)}
                 className={`nav-link ${item.href === activeHref ? 'is-active' : ''}`}
                 aria-current={item.href === activeHref ? 'page' : undefined}
-                onClick={() => setMenuOpen(false)}
+                onClick={(event) => navigateTab(event, item.href)}
               >
                 {item.label}
               </a>
