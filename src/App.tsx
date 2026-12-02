@@ -715,8 +715,8 @@ function App() {
 
           <div className="footer-column footer-contact" aria-label="Contacto">
             <h3>Contacto</h3>
-            <span>+51 000 000 000</span>
-            <span>hola@stand.example</span>
+            <a href="tel:+51979841893">+51 979 841 893</a>
+            <a href="mailto:delscrollalstand@gmail.com">delscrollalstand@gmail.com</a>
            </div>
 
           <nav className="footer-column" aria-label="Sobre nosotros">
@@ -726,11 +726,11 @@ function App() {
 
           <div className="footer-socials">
             <h3>Síguenos</h3>
-            <div className="social-icons" aria-label="Redes sociales (enlaces pendientes de configurar)">
+            <div className="social-icons" aria-label="Redes sociales y WhatsApp">
               <span className="social-icon" role="img" aria-label="Instagram"><FaInstagram size={29} aria-hidden="true" /></span>
               <span className="social-icon" role="img" aria-label="Facebook"><FaFacebookF size={27} aria-hidden="true" /></span>
               <span className="social-icon" role="img" aria-label="TikTok"><FaTiktok size={27} aria-hidden="true" /></span>
-              <span className="social-icon" role="img" aria-label="WhatsApp"><FaWhatsapp size={29} aria-hidden="true" /></span>
+              <a className="social-icon" href="https://wa.me/51979841893" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><FaWhatsapp size={29} aria-hidden="true" /></a>
             </div>
           </div>
         </div>
