@@ -863,7 +863,8 @@
 .fair-featured-banner-image {
   display: block;
   width: 100%;
-  max-height: 510px;
+  height: auto;
+  max-height: none;
   object-fit: contain;
   background: #fff4e8;
 }
@@ -906,7 +907,7 @@
     min-height: 345px;
     padding-block: 28px;
   }
-  .fair-featured-banner-image { max-height: 370px; }
+
 }
 @media (max-width: 480px) {
   .upcoming-fairs-page #feria-destacada .page-hero__title {
