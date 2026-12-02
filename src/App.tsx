@@ -519,6 +519,20 @@ function App() {
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-content">
             <div className="hero-copy">
+              <div className="headline-art">
+                <div className="hero-title">
+                  <img
+                    className="hero-title-image"
+                    src={`${baseUrl}images/titulo-portada.png`}
+                    alt="Del Scroll al Stand"
+                    onError={(event) => {
+                      event.currentTarget.onerror = null
+                      event.currentTarget.src = `${baseUrl}images/titulo-portada.svg`
+                    }}
+                  />
+                </div>
+              </div>
+
               <div className="hero-message">
                 <h1 id="hero-title" className="hero-slogan">
                   Tu negocio sale del chat
