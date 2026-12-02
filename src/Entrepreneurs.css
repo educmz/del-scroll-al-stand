@@ -14,46 +14,46 @@
 
 /* Subtítulos centrados en relación con el ancho de cada título. */
 .entre-section-intro {
-  max-width: 810px;
-  margin: 0 auto clamp(27px, 3.4vw, 42px);
+  max-width: 50.625rem;
+  margin: 0 auto clamp(1.6875rem, 3.4vw, 2.625rem);
   text-align: center;
 }
 .entre-section-intro > .title-eyebrow-group { max-width: 100%; }
 .entre-section-intro .section-overline { color: #ad4859; }
-.entre-section-title { justify-content: center; gap: clamp(5px, 1vw, 12px); }
+.entre-section-title { justify-content: center; gap: clamp(5px, 1vw, 0.75rem); }
 .entre-section-title h2 {
   min-width: 0;
   margin: 0;
   color: #34212d;
-  font: 700 clamp(30px, 3.45vw, 48px)/1.12 var(--font-section-title);
+  font: 700 clamp(1.875rem, 3.45vw, 3rem)/1.12 var(--font-section-title);
   letter-spacing: -.03em;
   text-wrap: balance;
 }
 .entre-section-title .title-rays {
-  width: clamp(22px, 2.7vw, 35px);
-  height: clamp(42px, 4.8vw, 62px);
-  flex: 0 0 clamp(22px, 2.7vw, 35px);
+  width: clamp(1.375rem, 2.7vw, 2.1875rem);
+  height: clamp(2.625rem, 4.8vw, 3.875rem);
+  flex: 0 0 clamp(1.375rem, 2.7vw, 2.1875rem);
   color: #ffbd75;
 }
 .entre-section-intro > p {
-  max-width: 650px;
-  margin: 15px auto 0;
+  max-width: 40.625rem;
+  margin: 0.9375rem auto 0;
   color: var(--entre-muted);
-  font: 400 clamp(14px, 1.15vw, 16px)/1.7 'Poppins', sans-serif;
+  font: 400 clamp(0.875rem, 1.15vw, 1rem)/1.7 'Poppins', sans-serif;
   text-wrap: pretty;
 }
 
 /* Beneficios: cuatro tarjetas compactas con detalles coral y pastel. */
 .entre-benefits-section {
-  padding: clamp(61px, 6.4vw, 91px) clamp(20px, 4vw, 68px)
-           clamp(56px, 5.8vw, 84px);
+  padding: clamp(3.8125rem, 6.4vw, 5.6875rem) clamp(1.25rem, 4vw, 4.25rem)
+           clamp(3.5rem, 5.8vw, 5.25rem);
   background: var(--entre-cream);
 }
 .entre-benefits-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(14px, 1.75vw, 23px);
-  width: min(100%, 1240px);
+  gap: clamp(0.875rem, 1.75vw, 1.4375rem);
+  width: min(100%, 77.5rem);
   margin: 0 auto;
 }
 .entre-benefit, .entre-offering {
@@ -67,7 +67,7 @@
   overflow: hidden;
   border: 1px solid #efdad4;
   background: #fffdfb;
-  box-shadow: 0 11px 27px rgba(100, 56, 51, .065);
+  box-shadow: 0 0.6875rem 1.6875rem rgba(100, 56, 51, .065);
   transition: transform 280ms cubic-bezier(.22, 1, .36, 1),
               border-color 280ms ease, box-shadow 280ms ease;
 }
@@ -83,95 +83,95 @@
 .entre-benefit::before, .entre-offering::before {
   position: absolute;
   top: 0;
-  right: 26px;
-  left: 26px;
+  right: 1.625rem;
+  left: 1.625rem;
   height: 4px;
-  border-radius: 0 0 10px 10px;
+  border-radius: 0 0 0.625rem 0.625rem;
   background: var(--entre-accent);
   content: '';
 }
 .entre-benefit:hover, .entre-offering:hover {
   transform: translateY(-5px);
   border-color: var(--entre-accent);
-  box-shadow: 0 19px 35px rgba(100, 56, 51, .115);
+  box-shadow: 0 1.1875rem 2.1875rem rgba(100, 56, 51, .115);
 }
 .entre-benefit {
-  min-height: 246px;
-  padding: clamp(21px, 2.15vw, 29px);
-  border-radius: 28px;
+  min-height: 15.375rem;
+  padding: clamp(1.3125rem, 2.15vw, 1.8125rem);
+  border-radius: 1.75rem;
 }
 .entre-card-top, .entre-offering-top {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 10px;
-  margin-bottom: 20px;
+  gap: 0.625rem;
+  margin-bottom: 1.25rem;
 }
 .entre-card-icon {
   display: grid;
   flex: 0 0 auto;
   place-items: center;
-  width: 64px;
-  height: 64px;
-  border-radius: 20px;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 1.25rem;
   background: var(--entre-soft);
   color: var(--entre-accent-ink);
 }
 .entre-card-index {
   color: #cbb9b0;
-  font: 600 27px/1 'Fredoka', sans-serif;
+  font: 600 1.6875rem/1 'Fredoka', sans-serif;
   letter-spacing: -.04em;
 }
 .entre-benefit h3, .entre-offering h3 {
-  margin: 0 0 10px;
+  margin: 0 0 0.625rem;
   color: #37252f;
-  font: 700 clamp(19px, 1.65vw, 24px)/1.2 var(--font-card-title);
+  font: 700 clamp(1.1875rem, 1.65vw, 1.5rem)/1.2 var(--font-card-title);
   letter-spacing: -.02em;
   text-wrap: balance;
 }
 .entre-benefit p, .entre-offering p {
   margin: 0;
   color: #6f5b64;
-  font: 400 13px/1.65 'Poppins', sans-serif;
+  font: 400 0.8125rem/1.65 'Poppins', sans-serif;
 }
 
 /* Servicios: las cinco tarjetas siempre en una sola fila. */
 .entre-offerings-section {
-  padding: clamp(56px, 5.7vw, 82px) clamp(20px, 4vw, 68px)
-           clamp(65px, 6.5vw, 92px);
+  padding: clamp(3.5rem, 5.7vw, 5.125rem) clamp(1.25rem, 4vw, 4.25rem)
+           clamp(4.0625rem, 6.5vw, 5.75rem);
   background: var(--entre-cream);
 }
-.entre-offerings-content { width: min(100%, 1320px); margin: 0 auto; }
+.entre-offerings-content { width: min(100%, 82.5rem); margin: 0 auto; }
 .entre-offering-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: clamp(12px, 1.3vw, 19px);
+  gap: clamp(0.75rem, 1.3vw, 1.1875rem);
 }
 .entre-offering {
-  min-height: 254px;
-  padding: clamp(18px, 1.7vw, 25px);
-  border-radius: 25px;
+  min-height: 15.875rem;
+  padding: clamp(1.125rem, 1.7vw, 1.5625rem);
+  border-radius: 1.5625rem;
 }
-.entre-offering-top { margin-bottom: 17px; }
-.entre-offering .entre-card-icon { width: 57px; height: 57px; border-radius: 18px; }
-.entre-offering h3 { font-size: clamp(17px, 1.3vw, 21px); }
+.entre-offering-top { margin-bottom: 1.0625rem; }
+.entre-offering .entre-card-icon { width: 3.5625rem; height: 3.5625rem; border-radius: 1.125rem; }
+.entre-offering h3 { font-size: clamp(1.0625rem, 1.3vw, 1.3125rem); }
 
 /* Feria Navideña: bloque de información + afiche oficial sin recortar. */
 .entre-event-section {
-  padding: clamp(70px, 7vw, 103px) clamp(20px, 4vw, 68px)
-           clamp(82px, 8vw, 118px);
+  padding: clamp(4.375rem, 7vw, 6.4375rem) clamp(1.25rem, 4vw, 4.25rem)
+           clamp(5.125rem, 8vw, 7.375rem);
   background: var(--entre-cream);
 }
 .entre-event {
   display: grid;
   grid-template-columns: minmax(0, .87fr) minmax(0, 1.13fr);
-  gap: clamp(25px, 3vw, 52px);
+  gap: clamp(1.5625rem, 3vw, 3.25rem);
   align-items: center;
-  width: min(100%, 1260px);
+  width: min(100%, 78.75rem);
   margin: 0 auto;
-  padding: clamp(18px, 2.75vw, 36px);
+  padding: clamp(1.125rem, 2.75vw, 2.25rem);
   overflow: hidden;
-  border-radius: 36px;
+  border-radius: 2.25rem;
   background: #402636;
   color: #fffaf5;
 }
@@ -180,7 +180,7 @@
   flex-direction: column;
   align-items: center;
   min-width: 0;
-  padding: clamp(18px, 2.2vw, 31px) clamp(4px, 1vw, 14px);
+  padding: clamp(1.125rem, 2.2vw, 1.9375rem) clamp(4px, 1vw, 0.875rem);
   text-align: center;
 }
 /* Jerarquía de Inicio: subtítulo centrado sobre el título, rayos a los lados. */
@@ -190,10 +190,10 @@
   align-items: center;
 }
 .entre-event-heading > .section-overline {
-  margin: 0 auto 12px;
+  margin: 0 auto 0.75rem;
   color: #ffca86;
   font-family: var(--font-section-label);
-  font-size: clamp(12px, 1.1vw, 14px);
+  font-size: clamp(0.75rem, 1.1vw, 0.875rem);
   font-weight: 600;
   letter-spacing: .085em;
   line-height: 1.4;
@@ -201,19 +201,19 @@
 }
 .entre-event-title-row {
   justify-content: center;
-  gap: clamp(5px, .75vw, 11px);
+  gap: clamp(5px, .75vw, 0.6875rem);
 }
 .entre-event-title-row .title-rays {
-  flex: 0 0 clamp(21px, 2.1vw, 29px);
-  width: clamp(21px, 2.1vw, 29px);
-  height: clamp(40px, 4vw, 54px);
+  flex: 0 0 clamp(1.3125rem, 2.1vw, 1.8125rem);
+  width: clamp(1.3125rem, 2.1vw, 1.8125rem);
+  height: clamp(2.5rem, 4vw, 3.375rem);
   color: #ffbd75;
 }
 .entre-event h2 {
-  max-width: 470px;
+  max-width: 29.375rem;
   margin: 0 auto;
   color: #fffaf5;
-  font: 700 clamp(32px, 3.35vw, 50px)/1.08 var(--font-section-title);
+  font: 700 clamp(2rem, 3.35vw, 3.125rem)/1.08 var(--font-section-title);
   letter-spacing: -.03em;
   text-align: center;
   text-wrap: balance;
@@ -225,14 +225,14 @@
   font-style: normal;
 }
 .entre-event-intro {
-  max-width: 425px;
-  margin: 18px auto 22px;
+  max-width: 26.5625rem;
+  margin: 1.125rem auto 1.375rem;
   color: #f5e4e6;
-  font: 400 clamp(13px, 1.08vw, 15px)/1.75 'Poppins', sans-serif;
+  font: 400 clamp(0.8125rem, 1.08vw, 0.9375rem)/1.75 'Poppins', sans-serif;
 }
 .entre-event-details {
   display: grid;
-  gap: 12px;
+  gap: 0.75rem;
   width: fit-content;
   max-width: 100%;
   margin-inline: auto;
@@ -241,10 +241,10 @@
 .entre-event-details p {
   display: flex;
   align-items: flex-start;
-  gap: 11px;
+  gap: 0.6875rem;
   margin: 0;
   color: #fff5ed;
-  font: 500 13px/1.55 'Poppins', sans-serif;
+  font: 500 0.8125rem/1.55 'Poppins', sans-serif;
 }
 .entre-event-details svg { flex: 0 0 auto; color: #ffca86; margin-top: 1px; }
 .entre-event-actions {
@@ -252,33 +252,33 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 12px 19px;
+  gap: 0.75rem 1.1875rem;
   width: 100%;
-  margin-top: 27px;
+  margin-top: 1.6875rem;
 }
 .entre-event-cta, .entre-event-link {
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  gap: 8px;
-  min-height: 46px;
-  font: 700 13px/1.3 'Poppins', sans-serif;
+  gap: 0.5rem;
+  min-height: 2.875rem;
+  font: 700 0.8125rem/1.3 'Poppins', sans-serif;
   text-align: center;
   text-decoration: none;
   transition: transform 260ms ease, background-color 260ms ease,
               box-shadow 260ms ease;
 }
 .entre-event-cta {
-  padding: 11px 20px;
-  border-radius: 999px;
+  padding: 0.6875rem 1.25rem;
+  border-radius: 62.4375rem;
   background: #fffbf3;
   color: #803c4e;
-  box-shadow: 0 8px 22px rgba(32, 13, 25, .18);
+  box-shadow: 0 0.5rem 1.375rem rgba(32, 13, 25, .18);
 }
 .entre-event-cta:hover {
   transform: translateY(-3px);
   background: #ffe8d9;
-  box-shadow: 0 13px 25px rgba(32, 13, 25, .23);
+  box-shadow: 0 0.8125rem 1.5625rem rgba(32, 13, 25, .23);
 }
 .entre-event-link {
   color: #ffd2ab;
@@ -292,7 +292,7 @@
   min-width: 0;
   overflow: hidden;
   border: 0;
-  border-radius: 25px;
+  border-radius: 1.5625rem;
   background: transparent;
   isolation: isolate;
 }
@@ -308,7 +308,7 @@
   object-position: right center;
 }
 .entre-promo-visual--missing {
-  min-height: 350px;
+  min-height: 21.875rem;
   background: #fff0db;
 }
 .entre-promo-placeholder {
@@ -318,8 +318,8 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  padding: 35px 24px;
+  gap: 0.75rem;
+  padding: 2.1875rem 1.5rem;
   background:
     radial-gradient(circle at 18% 25%, rgba(255, 202, 139, .48), transparent 33%),
     radial-gradient(circle at 81% 80%, rgba(234, 155, 156, .26), transparent 36%),
@@ -330,33 +330,33 @@
 .entre-promo-placeholder-icon {
   display: grid;
   place-items: center;
-  width: 85px;
-  height: 85px;
+  width: 5.3125rem;
+  height: 5.3125rem;
   margin-bottom: 7px;
   border: 1px solid #e4bdb1;
-  border-radius: 26px;
+  border-radius: 1.625rem;
   background: #fff9f1;
   color: #ad4f62;
 }
 .entre-promo-placeholder strong {
   color: #442936;
-  font: 700 clamp(23px, 2.5vw, 34px)/1.18 var(--font-section-title);
+  font: 700 clamp(1.4375rem, 2.5vw, 2.125rem)/1.18 var(--font-section-title);
 }
 .entre-promo-placeholder > span:last-child {
-  max-width: 300px;
-  font: 500 13px/1.65 'Poppins', sans-serif;
+  max-width: 18.75rem;
+  font: 500 0.8125rem/1.65 'Poppins', sans-serif;
 }
 
 /* En pantallas estrechas, una sola fila deslizable evita tarjetas diminutas. */
 @media (max-width: 1180px) {
   .entre-offering-grid {
-    grid-template-columns: repeat(5, minmax(215px, 1fr));
+    grid-template-columns: repeat(5, minmax(13.4375rem, 1fr));
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scroll-snap-type: x proximity;
     scrollbar-width: thin;
     scrollbar-color: #dfa9a4 transparent;
-    padding: 7px 2px 17px;
+    padding: 7px 2px 1.0625rem;
   }
 
   .entre-offering { scroll-snap-align: start; }
@@ -366,75 +366,75 @@
 @media (max-width: 1020px) {
   .entre-benefits-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-width: 770px;
+    max-width: 48.125rem;
   }
-  .entre-benefit { min-height: 210px; }
+  .entre-benefit { min-height: 13.125rem; }
   .entre-event {
     grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
-    gap: 24px;
+    gap: 1.5rem;
   }
-  .entre-promo-visual--missing { min-height: 310px; }
+  .entre-promo-visual--missing { min-height: 19.375rem; }
 }
 @media (max-width: 720px) {
-  .entre-benefits-section { padding: 62px 20px 66px; }
-  .entre-offerings-section { padding: 61px 20px 71px; }
-  .entre-section-intro { margin-bottom: 29px; }
-  .entre-section-title h2 { font-size: clamp(28px, 6vw, 40px); }
-  .entre-section-title .title-rays { width: 25px; height: 48px; flex-basis: 25px; }
-  .entre-event-section { padding: 68px 20px 83px; }
+  .entre-benefits-section { padding: 3.875rem 1.25rem 4.125rem; }
+  .entre-offerings-section { padding: 3.8125rem 1.25rem 4.4375rem; }
+  .entre-section-intro { margin-bottom: 1.8125rem; }
+  .entre-section-title h2 { font-size: clamp(1.75rem, 6vw, 2.5rem); }
+  .entre-section-title .title-rays { width: 1.5625rem; height: 3rem; flex-basis: 1.5625rem; }
+  .entre-event-section { padding: 4.25rem 1.25rem 5.1875rem; }
   .entre-event {
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    width: min(100%, 620px);
-    gap: 15px;
-    padding: 21px;
-    border-radius: 30px;
+    width: min(100%, 38.75rem);
+    gap: 0.9375rem;
+    padding: 1.3125rem;
+    border-radius: 1.875rem;
   }
-  .entre-event-content { padding: 13px 7px 15px; }
-  .entre-event h2 { max-width: none; font-size: clamp(34px, 6.5vw, 46px); }
-  .entre-promo-visual { border-radius: 21px; }
-  .entre-promo-visual--missing { min-height: 260px; }
+  .entre-event-content { padding: 0.8125rem 7px 0.9375rem; }
+  .entre-event h2 { max-width: none; font-size: clamp(2.125rem, 6.5vw, 2.875rem); }
+  .entre-promo-visual { border-radius: 1.3125rem; }
+  .entre-promo-visual--missing { min-height: 16.25rem; }
 }
 @media (max-width: 480px) {
-  .entre-benefits-section { padding: 52px 16px 56px; }
-  .entre-offerings-section { padding: 53px 16px 60px; }
-  .entre-section-title h2 { font-size: clamp(26px, 7vw, 34px); }
-  .entre-section-title .title-rays { width: 21px; height: 40px; flex-basis: 21px; }
-  .entre-section-intro > p { font-size: 13px; }
+  .entre-benefits-section { padding: 3.25rem 1rem 3.5rem; }
+  .entre-offerings-section { padding: 3.3125rem 1rem 3.75rem; }
+  .entre-section-title h2 { font-size: clamp(1.625rem, 7vw, 2.125rem); }
+  .entre-section-title .title-rays { width: 1.3125rem; height: 2.5rem; flex-basis: 1.3125rem; }
+  .entre-section-intro > p { font-size: 0.8125rem; }
   .entre-benefits-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
+    gap: 0.875rem;
   }
-  .entre-offering-grid { gap: 14px; }
+  .entre-offering-grid { gap: 0.875rem; }
   .entre-benefit, .entre-offering {
     min-height: 0;
-    padding: 23px;
-    border-radius: 24px;
+    padding: 1.4375rem;
+    border-radius: 1.5rem;
   }
-  .entre-card-top, .entre-offering-top { margin-bottom: 14px; }
+  .entre-card-top, .entre-offering-top { margin-bottom: 0.875rem; }
   .entre-card-icon, .entre-offering .entre-card-icon {
-    width: 57px;
-    height: 57px;
-    border-radius: 18px;
+    width: 3.5625rem;
+    height: 3.5625rem;
+    border-radius: 1.125rem;
   }
-  .entre-benefit h3, .entre-offering h3 { font-size: 21px; }
-  .entre-event-section { padding: 59px 15px 72px; }
-  .entre-event { padding: 15px; border-radius: 26px; }
-  .entre-event-content { padding: 19px 8px 17px; }
-  .entre-event h2 { font-size: clamp(28px, 7.5vw, 34px); }
+  .entre-benefit h3, .entre-offering h3 { font-size: 1.3125rem; }
+  .entre-event-section { padding: 3.6875rem 0.9375rem 4.5rem; }
+  .entre-event { padding: 0.9375rem; border-radius: 1.625rem; }
+  .entre-event-content { padding: 1.1875rem 0.5rem 1.0625rem; }
+  .entre-event h2 { font-size: clamp(1.75rem, 7.5vw, 2.125rem); }
   .entre-event-title-row { gap: 4px; }
   .entre-event-title-row .title-rays {
-    width: 18px;
-    height: 34px;
-    flex-basis: 18px;
+    width: 1.125rem;
+    height: 2.125rem;
+    flex-basis: 1.125rem;
   }
   .entre-event-actions { flex-direction: column; align-items: stretch; }
   .entre-event-cta, .entre-event-link { width: 100%; }
-  .entre-promo-visual { border-radius: 19px; }
-  .entre-promo-visual--missing { min-height: 225px; }
-  .entre-promo-placeholder-icon { width: 68px; height: 68px; border-radius: 21px; }
-  .entre-promo-placeholder strong { font-size: 24px; }
+  .entre-promo-visual { border-radius: 1.1875rem; }
+  .entre-promo-visual--missing { min-height: 14.0625rem; }
+  .entre-promo-placeholder-icon { width: 4.25rem; height: 4.25rem; border-radius: 1.3125rem; }
+  .entre-promo-placeholder strong { font-size: 1.5rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .entre-benefit, .entre-offering, .entre-event-cta, .entre-event-link {
