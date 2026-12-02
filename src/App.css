@@ -1841,3 +1841,28 @@ a.social-icon:hover { background: #ffcf7a; color: #1b1d4e; }
   .footer-bottom { flex-direction: column; }
 }
 @media (prefers-reduced-motion: reduce) { a.social-icon { transition: none; } }
+
+
+/* Navegación: indicador ligero, continuo y sin sombras pesadas. */
+.topbar { background: #fffaf4; box-shadow: 0 4px 18px rgba(65, 33, 35, .06); }
+.primary-nav { gap: clamp(3px, .55vw, 9px); }
+.nav-pill {
+  border: 1px solid #efd7d8;
+  background: #f7e5e5;
+  box-shadow: none;
+  border-radius: 12px;
+  transition: transform 340ms cubic-bezier(.22,.8,.22,1), width 340ms cubic-bezier(.22,.8,.22,1), height 340ms cubic-bezier(.22,.8,.22,1);
+}
+.nav-link {
+  border-radius: 12px;
+  min-height: 42px;
+  font-weight: 600;
+  transition: color 180ms ease, background-color 180ms ease;
+}
+.nav-link:not(.is-active):hover { background: #f3e8df; color: #95233d; }
+.nav-link.is-active { color: #95233d; }
+.nav-link:focus-visible { outline: 2px solid #ad4960; outline-offset: 2px; }
+.nav-link:active { color: #761b34; }
+@media (prefers-reduced-motion: reduce) {
+  .nav-pill, .nav-link { transition: none; }
+}
