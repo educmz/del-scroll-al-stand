@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import {
   ArrowLeft, ArrowRight, ArrowUpRight, CalendarDays, Camera,
-  Clock3, Copy, Image as ImageIcon, Info,
-  MapPin, Megaphone, MessageCircle, Share2,
+  Clock3, Image as ImageIcon, Info,
+  MapPin, MessageCircle, Share2,
   ShoppingBag, Store, Ticket,
 } from 'lucide-react'
 import { FaInstagram, FaFacebookF } from 'react-icons/fa'
@@ -235,40 +235,37 @@ function GuestBrands({ fair }: { fair: Fair }) {
 
 function SocialPromotions() {
   const [feedback, setFeedback] = useState('')
-
-  async function copyText(text: string, channel: string) {
-    try {
-      await navigator.clipboard.writeText(text)
-      setFeedback('Texto de ' + channel + ' copiado. Revísalo antes de publicarlo.')
-    } catch {
-      setFeedback('No se pudo copiar automáticamente. Puedes seleccionar el texto de la tarjeta.')
-    }
+  // Configurar los perfiles oficiales cuando se confirmen sus enlaces.
+  const profiles: Record<string, string | undefined> = {
+    Instagram: import.meta.env.VITE_OFFICIAL_INSTAGRAM_URL || 'https://www.instagram.com/delscrollalstand/',
+    Facebook: import.meta.env.VITE_OFFICIAL_FACEBOOK_URL,
   }
 
-  async function shareFair() {
-    const url = window.location.origin + window.location.pathname + '#proximas-ferias'
-    const title = featuredFair.name
-    const text = 'Descubre la Feria Navideña de Del Scroll al Stand: 12 y 13 de diciembre en Jesús María.'
-    if (navigator.share) {
-      try {
-        await navigator.share({ title, text, url })
-        return
-      } catch {
-        // Si el usuario cancela, no mostrar un error engañoso.
+  async function sharePromotion(label: string, image: string) {
+    const url = new URL(baseUrl + 'images/' + image, window.location.origin).href
+    const data = { title: label + ' · Del Scroll al Stand', url }
+    setFeedback('')
+    try {
+      if (navigator.share) {
+        await navigator.share(data)
         return
       }
+      await navigator.clipboard.writeText(url)
+      setFeedback('Enlace de la imagen copiado para compartir.')
+    } catch (error) {
+      if (error instanceof Error && error.name === 'AbortError') return
+      setFeedback('No se pudo compartir automáticamente. Puedes abrir la imagen y copiar su enlace.')
     }
-    await copyText(url, 'la feria')
   }
 
   return (
     <div className="fair-subsection fair-social-section" id="feria-redes">
       <div className="fair-subsection-heading">
         <div><span className="fair-mini-label">HAZ QUE LA NOTICIA CORRA</span><h3>Promoción para redes sociales</h3></div>
-        <p>Ideas de publicaciones listas para adaptar y compartir. Son propuestas, no publicaciones realizadas.</p>
+        <p>Descubre nuestras propuestas de publicaciones y comparte la feria con tu comunidad.</p>
       </div>
       <div className="fair-social-grid">
-        {socialContent.map(({ channel, icon: Icon, label, description, copy, image }) => (
+        {socialContent.map(({ channel, icon: Icon, label, image }) => (
           <article className="fair-social-card" key={image}>
             <div className="fair-social-art">
               <a href={baseUrl + 'images/' + image} target="_blank" rel="noopener noreferrer" className="fair-social-preview" aria-label={'Ver imagen completa: ' + label}>
@@ -278,19 +275,17 @@ function SocialPromotions() {
             </div>
             <div className="fair-social-content">
               <h4>{label}</h4>
-              <p className="fair-social-subtitle">{description}</p>
-              <p className="fair-social-caption">{copy}</p>
-              <button type="button" onClick={() => { void copyText(copy, channel) }}>
-                <Copy size={16} aria-hidden="true" /> Copiar contenido
-              </button>
+              <div className="fair-social-actions">
+                {profiles[channel] ? (
+                  <a className="fair-social-visit" href={profiles[channel]} target="_blank" rel="noopener noreferrer"><Icon size={16} aria-hidden="true" /> Ver en {channel}</a>
+                ) : (
+                  <button type="button" className="fair-social-visit" disabled title="Perfil oficial pendiente de configurar"><Icon size={16} aria-hidden="true" /> Ver en {channel}</button>
+                )}
+                <button type="button" className="fair-social-share-action" onClick={() => { void sharePromotion(label, image) }}><Share2 size={16} aria-hidden="true" /> Compartir</button>
+              </div>
             </div>
           </article>
         ))}
-      </div>
-      <div className="fair-social-share">
-        <Megaphone size={20} aria-hidden="true" />
-        <p>¿Quieres invitar a más personas a esta feria? Comparte el enlace de la página.</p>
-        <button type="button" onClick={() => { void shareFair() }}><Share2 size={17} aria-hidden="true" /> Compartir feria</button>
       </div>
       <p className="fair-social-feedback" role="status" aria-live="polite">{feedback}</p>
     </div>
