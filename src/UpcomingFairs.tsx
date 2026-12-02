@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import {
   ArrowLeft, ArrowRight, ArrowUpRight, CalendarDays, Camera,
-  Clock3, Copy, Gift, Image as ImageIcon, Info,
+  Clock3, Copy, Image as ImageIcon, Info,
   MapPin, Megaphone, MessageCircle, Share2,
   ShoppingBag, Store, Ticket,
 } from 'lucide-react'
-import { FaInstagram, FaFacebookF, FaTiktok } from 'react-icons/fa'
+import { FaInstagram, FaFacebookF } from 'react-icons/fa'
 import PageHero from './PageHero'
 import TitleRays from './TitleRays'
 import SectionEyebrow from './SectionEyebrow'
@@ -28,25 +28,25 @@ const socialContent = [
     channel: 'Instagram',
     icon: FaInstagram,
     label: 'Post para Instagram',
-    description: 'Texto sugerido para el feed y las historias.',
-    copy: 'La Navidad se vive mejor apoyando marcas locales. 🎁 Descubre productos únicos en la Feria Navideña 2026 de Del Scroll al Stand. 📍 Parque Próceres de la Independencia, Jesús María. 📅 12 y 13 de diciembre de 2026. ¡Nos vemos ahí! #DelScrollAlStand #FeriaNavideña #EmprendedoresLima',
-    image: 'feria-navidad-banner.png',
+    description: 'Convocatoria de expositores.',
+    copy: '¿Vendes por redes? Lleva tu marca a nuestra Feria Navideña. Escríbenos por WhatsApp para consultar cupos. #DelScrollAlStand #FeriaNavideña',
+    image: 'feria-instagram-post.jpg',
+  },
+  {
+    channel: 'Instagram',
+    icon: FaInstagram,
+    label: 'Historia de Instagram',
+    description: 'Comparte tu participación en la feria.',
+    copy: '¡Nos vemos en Del Scroll al Stand! 🎄 Parque Próceres de la Independencia · Jesús María. Gracias por ser parte de este espacio para emprendedores locales. @delscrollalstand',
+    image: 'feria-instagram-story.jpg',
   },
   {
     channel: 'Facebook',
     icon: FaFacebookF,
-    label: 'Invitación para Facebook',
-    description: 'Comparte los datos principales con tu comunidad.',
-    copy: '¡Una feria para descubrir emprendimientos y encontrar regalos con historia! Ven a la Feria Navideña 2026 de Del Scroll al Stand. Sábado 12 y domingo 13 de diciembre, en el Parque Próceres de la Independencia, Jesús María, Lima. Horarios e ingreso sujetos a confirmación. #CompraLocal',
-    image: 'feria-portada.png',
-  },
-  {
-    channel: 'TikTok',
-    icon: FaTiktok,
-    label: 'Idea para video corto',
-    description: 'Guion de muestra para una publicación en video.',
-    copy: 'Guion sugerido: Empieza mostrando productos navideños y emprendedores. Texto en pantalla: “Del scroll al stand: encuentra el regalo perfecto”. Cierra con: “Feria Navideña 2026 · 12 y 13 de diciembre · Parque Próceres, Jesús María”. Añadir imágenes propias antes de publicar.',
-    image: null,
+    label: 'Publicación para Facebook',
+    description: 'Convocatoria para emprendedores.',
+    copy: '🎄 ¡Sé parte de Del Scroll al Stand! Convocatoria abierta para emprendedores de moda, regalos, artesanía y gastronomía. Postula tu stand para nuestra feria navideña. 12 y 13 de diciembre de 2026 · Parque Próceres de la Independencia, Jesús María.',
+    image: 'feria-facebook-post.jpg',
   },
 ]
 
@@ -269,10 +269,11 @@ function SocialPromotions() {
       </div>
       <div className="fair-social-grid">
         {socialContent.map(({ channel, icon: Icon, label, description, copy, image }) => (
-          <article className="fair-social-card" key={channel}>
+          <article className="fair-social-card" key={image}>
             <div className="fair-social-art">
-              {image ? <FairPhoto file={image} alt={'Creatividad visual de muestra para ' + channel} className="fair-social-image" /> :
-                <div className="fair-social-video-placeholder"><Gift size={36} aria-hidden="true" /><span>Tu video de feria</span></div>}
+              <a href={baseUrl + 'images/' + image} target="_blank" rel="noopener noreferrer" className="fair-social-preview" aria-label={'Ver imagen completa: ' + label}>
+                <FairPhoto file={image} alt={label + ' de Del Scroll al Stand'} className="fair-social-image" />
+              </a>
               <span className="fair-social-tag"><Icon size={16} aria-hidden="true" />{channel}</span>
             </div>
             <div className="fair-social-content">
