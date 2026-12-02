@@ -928,11 +928,15 @@
   .fair-featured-status { margin-left: 0; }
 }
 
-/* Próximas ediciones: conservar la proporción del arte promocional. */
-.fair-upcoming-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.fair-upcoming-card { display: flex; flex-direction: column; }
-.fair-upcoming-photo { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: #fff9f2; }
-.fair-upcoming-copy { flex: 1; display: flex; flex-direction: column; align-items: flex-start; }
-.fair-upcoming-copy .fair-upcoming-description { display: block; line-height: 1.7; margin-bottom: 18px; }
-.fair-upcoming-copy .fair-text-link { margin-top: auto; }
-@media (max-width: 590px) { .fair-upcoming-grid { grid-template-columns: 1fr; } }
+/* Próximas ediciones: listado editorial con imagen a la izquierda. */
+.fair-upcoming-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.fair-upcoming-card { display: grid; grid-template-columns: minmax(0, 42%) minmax(0, 58%); align-items: center; }
+.fair-upcoming-photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: #fff9f2; align-self: center; }
+.fair-upcoming-copy { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: clamp(24px, 3.2vw, 48px); }
+.fair-upcoming-copy h3 { font-size: clamp(23px, 2.4vw, 34px); }
+.fair-upcoming-copy .fair-upcoming-description { display: block; line-height: 1.75; font-size: 14px; margin-bottom: 18px; }
+.fair-upcoming-copy .fair-text-link { margin-top: 8px; }
+@media (max-width: 700px) {
+  .fair-upcoming-card { grid-template-columns: minmax(0, 1fr); }
+  .fair-upcoming-copy { padding: 23px; }
+}
