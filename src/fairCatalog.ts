@@ -79,7 +79,28 @@ export const featuredFair: Fair = {
 }
 
 /** Otras ferias anunciadas oficialmente, posteriores a la principal. */
-export const upcomingFairs: Fair[] = []
+export const upcomingFairs: Fair[] = [
+  {
+    id: 'feria-veraniega-2027',
+    name: 'Feria Veraniega 2027',
+    dates: '15 al 17 de enero de 2027',
+    venue: '',
+    district: '',
+    address: '',
+    image: 'feria-veraniega-2027.webp',
+    description: 'Del 15 al 17 de enero, disfruta una feria al aire libre para descubrir moda, accesorios, regalos y propuestas gastronómicas de emprendimientos locales. Un encuentro lleno de color para celebrar el verano y apoyar marcas independientes.',
+  },
+  {
+    id: 'san-valentin-fest-2027',
+    name: 'San Valentín Fest',
+    dates: '12 al 14 de febrero de 2027',
+    venue: '',
+    district: '',
+    address: '',
+    image: 'feria-san-valentin-2027.webp',
+    description: 'Del 12 al 14 de febrero, encuentra regalos especiales y propuestas de emprendimientos locales para celebrar el amor y la amistad. Descubre detalles artesanales, moda y opciones para compartir en una feria con ambiente romántico.',
+  },
+]
 
 /** Historial real: agregar tantas ferias como existan; no hay límite de tarjetas. */
 export const pastEditions: PastEdition[] = []
