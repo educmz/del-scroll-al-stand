@@ -6,7 +6,7 @@ const baseUrl = import.meta.env.BASE_URL
 
 type PageHeroProps = {
   id: string
-  variant?: 'campaign' | 'fairs' | 'entrepreneurs' | 'plans' | 'about'
+  variant?: 'campaign' | 'home' | 'fairs' | 'entrepreneurs' | 'plans' | 'about'
   eyebrow?: string
   badgeIcon?: 'gift' | 'heart' | 'sparkles' | 'store'
   compactTitle?: boolean
