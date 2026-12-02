@@ -374,7 +374,7 @@
 
 /* Portadas permanentes: fotografía de extremo a extremo y texto superpuesto. */
 .page-hero:is(.page-hero--fairs, .page-hero--entrepreneurs, .page-hero--plans, .page-hero--about) {
-  --hero-tint: 31, 19, 27;
+  --hero-tint: 30, 27, 26;
   --hero-highlight: #ffd59b;
   display: flex;
   align-items: center;
@@ -386,9 +386,9 @@
   border-radius: 0;
   background: rgb(var(--hero-tint));
 }
-.page-hero--entrepreneurs { --hero-tint: 16, 39, 32 !important; --hero-highlight: #d9efce !important; }
-.page-hero--plans { --hero-tint: 48, 31, 18 !important; --hero-highlight: #ffdfa2 !important; }
-.page-hero--about { --hero-tint: 35, 22, 43 !important; --hero-highlight: #ffd5d9 !important; }
+.page-hero--entrepreneurs { --hero-tint: 28, 32, 29; --hero-highlight: #f2ebd8; }
+.page-hero--plans { --hero-tint: 34, 30, 27; --hero-highlight: #ffe0ac; }
+.page-hero--about { --hero-tint: 32, 28, 31; --hero-highlight: #f8dfd5; }
 .page-hero:not(.page-hero--campaign) .page-hero__media {
   position: absolute;
   inset: 0;
@@ -403,14 +403,14 @@
 .page-hero:not(.page-hero--campaign) .page-hero__image {
   object-fit: cover;
   object-position: center;
-  filter: saturate(.95);
+  filter: none;
 }
 .page-hero:not(.page-hero--campaign)::before {
   content: '';
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(90deg, rgba(var(--hero-tint), .94) 0%, rgba(var(--hero-tint), .82) 32%, rgba(var(--hero-tint), .35) 70%, rgba(var(--hero-tint), .13) 100%);
+  background: linear-gradient(90deg, rgba(var(--hero-tint), .80) 0%, rgba(var(--hero-tint), .68) 32%, rgba(var(--hero-tint), .19) 70%, rgba(var(--hero-tint), .04) 100%);
 }
 .page-hero:not(.page-hero--campaign) .page-hero__copy {
   align-items: flex-start;
@@ -453,14 +453,14 @@
 .page-hero:not(.page-hero--campaign) .page-hero__button--primary:hover { background: #ffe4bc; border-color: #ffe4bc; }
 .page-hero:not(.page-hero--campaign) .page-hero__button--secondary { color: #fff; background: #ffffff12; border-color: #ffffff85; backdrop-filter: blur(8px); }
 .page-hero:not(.page-hero--campaign) .page-hero__button--secondary:hover { background: #ffffff29; color: #fff; }
-.page-hero.page-hero--about::before { background: linear-gradient(0deg, rgba(var(--hero-tint), .85), rgba(var(--hero-tint), .63) 60%, rgba(var(--hero-tint), .46)); }
+.page-hero.page-hero--about::before { background: linear-gradient(0deg, rgba(var(--hero-tint), .72), rgba(var(--hero-tint), .54) 60%, rgba(var(--hero-tint), .28)); }
 .page-hero.page-hero--about .page-hero__copy { align-items: center; text-align: center; }
 .page-hero.page-hero--about .page-hero__title > :is(span, em) { display: inline; }
 .page-hero.page-hero--about .page-hero__title > em::before { content: ' '; }
 .page-hero.page-hero--about .page-hero__actions { justify-content: center; }
 @media (max-width: 740px) {
   .page-hero:is(.page-hero--fairs, .page-hero--entrepreneurs, .page-hero--plans, .page-hero--about) { min-height: 390px; justify-content: center; }
-  .page-hero:not(.page-hero--campaign)::before { background: linear-gradient(90deg, rgba(var(--hero-tint), .92), rgba(var(--hero-tint), .68)); }
+  .page-hero:not(.page-hero--campaign)::before { background: linear-gradient(90deg, rgba(var(--hero-tint), .80), rgba(var(--hero-tint), .57)); }
   .page-hero:not(.page-hero--campaign) .page-hero__copy { padding: 40px 26px; min-height: 0; }
   .page-hero:not(.page-hero--campaign) .page-hero__title { font-size: clamp(37px, 8vw, 50px); }
   .page-hero:not(.page-hero--campaign) .page-hero__actions { width: auto; }
