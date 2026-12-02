@@ -3,11 +3,11 @@
   display: block;
   width: fit-content;
   max-width: 100%;
-  margin: 0 0 10px;
+  margin: 0 0 0.625rem;
   padding: 0;
   color: #a04455;
   font-family: 'Fredoka', sans-serif;
-  font-size: clamp(12px, 1.1vw, 14px);
+  font-size: clamp(0.75rem, 1.1vw, 0.875rem);
   font-weight: 600;
   font-style: normal;
   letter-spacing: .085em;
@@ -24,8 +24,8 @@
 
 @media (max-width: 600px) {
   .section-overline {
-    margin-bottom: 8px;
-    font-size: 12px;
+    margin-bottom: 0.5rem;
+    font-size: 0.75rem;
     letter-spacing: .07em;
   }
 }
@@ -47,7 +47,7 @@
   display: block;
   width: fit-content;
   max-width: 100%;
-  margin: 0 auto 10px;
+  margin: 0 auto 0.625rem;
   text-align: center;
 }
 
@@ -66,6 +66,6 @@
 
 @media (max-width: 600px) {
   .title-eyebrow-group > .section-overline {
-    margin-bottom: 8px;
+    margin-bottom: 0.5rem;
   }
 }
