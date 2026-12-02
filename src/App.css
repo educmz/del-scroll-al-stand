@@ -347,10 +347,15 @@ button:focus-visible {
   .mobile-participate:hover { transform: none; }
 }
 
+/* Compensar el zoom global al calcular la altura visible de la portada. */
+@media (min-width: 1280px) and (hover: hover) and (pointer: fine) {
+  .hero { --site-scale: 1.25; }
+}
+
 /* Portada de Inicio: composición editorial y CTA de mayor jerarquía. */
 .hero {
   position: relative;
-  min-height: calc(100svh - 92px);
+  min-height: clamp(480px, calc(100svh / var(--site-scale, 1) - 92px), 700px);
   overflow: hidden;
   background:
     radial-gradient(ellipse at 84% 24%, rgba(255, 210, 180, .3) 0%, transparent 39%),
