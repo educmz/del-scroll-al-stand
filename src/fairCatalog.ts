@@ -87,7 +87,7 @@ export const upcomingFairs: Fair[] = [
     venue: '',
     district: '',
     address: '',
-    image: 'feria-veraniega-2027.png',
+    image: 'feria-veraniega-2027.jpg',
     description: 'Del 15 al 17 de enero, disfruta una feria al aire libre para descubrir moda, accesorios, regalos y propuestas gastronómicas de emprendimientos locales. Un encuentro lleno de color para celebrar el verano y apoyar marcas independientes.',
   },
   {
@@ -97,7 +97,7 @@ export const upcomingFairs: Fair[] = [
     venue: '',
     district: '',
     address: '',
-    image: 'feria-san-valentin-2027.png',
+    image: 'feria-san-valentin-2027.jpg',
     description: 'Del 12 al 14 de febrero, encuentra regalos especiales y propuestas de emprendimientos locales para celebrar el amor y la amistad. Descubre detalles artesanales, moda y opciones para compartir en una feria con ambiente romántico.',
   },
 ]
