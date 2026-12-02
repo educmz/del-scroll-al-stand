@@ -24,6 +24,24 @@ const navigation = [
   { label: 'Nosotros', href: '#sobre-nosotros' },
 ]
 
+const feriaBlobPath = `M 401 19
+C 447 13, 503 34, 568 70
+C 634 106, 680 159, 705 211
+C 722 247, 729 289, 727 332
+C 723 372, 705 417, 670 454
+C 638 491, 600 508, 557 508
+C 511 508, 473 487, 426 472
+C 376 454, 334 451, 300 464
+C 262 478, 218 507, 161 517
+C 102 528, 60 517, 36 490
+C 9 460, 13 415, 24 368
+C 36 321, 49 288, 46 251
+C 44 208, 31 171, 36 139
+C 40 109, 64 82, 94 77
+C 129 68, 174 78, 213 74
+C 260 57, 312 21, 401 19 Z`
+
+
 const benefits = [
   {
     title: 'Más visibilidad',
@@ -502,7 +520,7 @@ function App() {
           <div className="hero-content">
             <div className="hero-copy">
               <div className="headline-art">
-                <h1 id="hero-title" className="hero-title">
+                <div className="hero-title">
                   <img
                     className="hero-title-image"
                     src={`${baseUrl}images/titulo-portada.png`}
@@ -512,14 +530,14 @@ function App() {
                       event.currentTarget.src = `${baseUrl}images/titulo-portada.svg`
                     }}
                   />
-                </h1>
+                </div>
               </div>
 
               <div className="hero-message">
-                <h2 className="hero-slogan">
+                <h1 id="hero-title" className="hero-slogan">
                   Tu negocio sale del chat
                   <span className="hero-slogan-second">y entra al <em>mundo real</em></span>
-                </h2>
+                </h1>
 
                 <p className="hero-description">
                   Conectamos tu marca con personas reales a través de ferias temáticas
@@ -527,7 +545,7 @@ function App() {
                 </p>
 
                 <div className="hero-actions">
-                  <a className="btn btn-primary" href={pageHref('#participar')}>
+                  <a className="btn btn-primary" href={pageHref('#planes-postular')}>
                     Participar en una feria
                     <ArrowUpRight aria-hidden="true" size={20} strokeWidth={2.4} />
                   </a>
@@ -540,13 +558,33 @@ function App() {
             </div>
 
             <div className="hero-media">
-              <img
-                className="hero-background-image"
-                src={`${baseUrl}images/feria-portada.png`}
-                alt="Feria Del Scroll al Stand con emprendedores y visitantes"
-                fetchPriority="high"
-                decoding="async"
-              />
+              <div className="hero-photo-frame">
+                <svg
+                  className="hero-photo-svg"
+                  viewBox="0 0 738 547"
+                  xmlns="http://www.w3.org/2000/svg"
+                  role="img"
+                  aria-label="Feria Del Scroll al Stand con emprendedores y visitantes"
+                >
+                  <defs>
+                    <clipPath id="feria-photo-clip">
+                      <path d={feriaBlobPath} />
+                    </clipPath>
+                  </defs>
+                  <g className="hero-photo-depth">
+                    <path d={feriaBlobPath} fill="white" />
+                    <image
+                      href={`${baseUrl}images/feria-portada.png`}
+                      x="0"
+                      y="0"
+                      width="738"
+                      height="547"
+                      preserveAspectRatio="xMidYMid slice"
+                      clipPath="url(#feria-photo-clip)"
+                    />
+                  </g>
+                </svg>
+              </div>
             </div>
           </div>
         </section>
