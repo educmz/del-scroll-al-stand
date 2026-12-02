@@ -681,7 +681,7 @@ function App() {
             <h2 id="join-title">¿Listo para llevar tu marca del scroll al stand?</h2>
             <p>Sé parte de nuestras próximas ferias y conecta con más personas en el mundo real.</p>
           </div>
-          <a className="join-cta" href="#participar">
+          <a className="join-cta" href="#planes-postular">
             <Store aria-hidden="true" size={25} strokeWidth={1.9} />
             <span>Quiero participar ahora</span>
             <ArrowUpRight className="join-cta-arrow" aria-hidden="true" size={19} strokeWidth={2.2} />
@@ -694,6 +694,7 @@ function App() {
         <svg className="footer-wave" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true">
           <path d="M0 24 C220 46 475 48 700 31 S1180 0 1440 24 L1440 48 L0 48 Z" />
         </svg>
+        <div className="footer-body">
         <div className="footer-content">
           <div className="footer-identity">
             <img
@@ -711,28 +712,32 @@ function App() {
             <a href="#proximas-ferias">Ferias</a>
             <a href="#preguntas-frecuentes">Preguntas frecuentes</a>
             <a href="#planes">Planes y precios</a>
+            <a href="#emprendedores">Emprendedores</a>
           </nav>
 
           <div className="footer-column footer-contact" aria-label="Contacto">
             <h3>Contacto</h3>
-            <span>+51 000 000 000</span>
-            <span>hola@stand.example</span>
+            <a href="tel:+51979841893">+51 979 841 893</a>
+            <a href="mailto:delscrollalstand@gmail.com">delscrollalstand@gmail.com</a>
            </div>
 
           <nav className="footer-column" aria-label="Sobre nosotros">
             <h3>Sobre nosotros</h3>
             <a href="#sobre-nosotros">Nuestra historia</a>
+            <a href="#planes-postular">Postula tu marca</a>
           </nav>
 
           <div className="footer-socials">
             <h3>Síguenos</h3>
-            <div className="social-icons" aria-label="Redes sociales (enlaces pendientes de configurar)">
+            <div className="social-icons" aria-label="Redes sociales y WhatsApp">
               <span className="social-icon" role="img" aria-label="Instagram"><FaInstagram size={29} aria-hidden="true" /></span>
               <span className="social-icon" role="img" aria-label="Facebook"><FaFacebookF size={27} aria-hidden="true" /></span>
               <span className="social-icon" role="img" aria-label="TikTok"><FaTiktok size={27} aria-hidden="true" /></span>
-              <span className="social-icon" role="img" aria-label="WhatsApp"><FaWhatsapp size={29} aria-hidden="true" /></span>
+              <a className="social-icon" href="https://wa.me/51979841893" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><FaWhatsapp size={29} aria-hidden="true" /></a>
             </div>
           </div>
+        </div>
+        <div className="footer-bottom"><span>© {new Date().getFullYear()} Del Scroll al Stand</span><span>Apoyamos el talento local.</span></div>
         </div>
       </footer>
     </div>

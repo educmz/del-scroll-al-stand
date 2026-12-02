@@ -427,7 +427,7 @@
 .plans-apply-layout {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: stretch;
+  align-items: start;
   gap: clamp(22px, 3.5vw, 54px);
   width: min(100%, 1140px);
   margin: 0 auto;
@@ -518,10 +518,10 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
-  align-self: stretch;
-  height: 100%;
+  align-self: start;
+  height: auto;
   min-width: 0;
-  scroll-margin-top: 105px;
+  scroll-margin-top: 12px;
   padding: clamp(21px, 2.1vw, 30px);
   border: 1px solid #e8d5cc;
   border-radius: 27px;
@@ -611,11 +611,11 @@
   gap: 9px;
   width: 100%;
   min-height: 49px;
-  margin-top: auto;
-  padding: 10px 19px;
+  margin-top: 8px;
+  padding: 12px 19px;
   border: 0;
-  border-radius: 999px;
-  background: #ed5968;
+  border-radius: 12px;
+  background: #a82c49;
   color: #fff;
   font: 700 14px/1.35 var(--font-body);
   transition: transform .24s ease, background-color .24s ease, box-shadow .24s ease;
@@ -636,26 +636,33 @@
 .plans-selection-card {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 15px;
+  align-items: flex-start;
+  gap: 17px;
   padding: clamp(23px, 2.35vw, 31px);
-  border: 1px solid #f0dcb9;
-  border-radius: 28px;
-  background: #fff5de;
-  text-align: center;
+  border: 1px solid #dfcbbb;
+  border-top: 4px solid #bf9147;
+  border-radius: 24px;
+  background: #fffdfb;
+  box-shadow: 0 10px 28px rgba(97, 54, 50, .09);
+  text-align: left;
 }
 .plans-selection-card > svg {
-  flex: 0 0 43px;
-  width: 43px;
-  height: 43px;
-  color: #ae7e35;
+  box-sizing: border-box;
+  flex: 0 0 56px;
+  width: 56px;
+  height: 56px;
+  padding: 12px;
+  border-radius: 50%;
+  background: #f7ebd2;
+  color: #97671e;
 }
 .plans-selection-card > div { min-width: 0; width: 100%; }
-.plans-selection-card .title-eyebrow-group { max-width: 100%; margin: 0 auto; }
+.plans-selection-card .title-eyebrow-group { max-width: 100%; width: 100%; margin: 0; align-items: flex-start; text-align: left; }
 .plans-selection-card .section-overline {
-  margin-bottom: 7px;
-  color: #9b7035;
+  margin: 0 0 7px;
+  color: #95631f;
   font-size: 11px;
+  text-align: left;
 }
 .plans-selection-card h3 {
   margin: 0 0 12px;
@@ -663,31 +670,34 @@
   font: 700 clamp(18px, 1.65vw, 22px)/1.32 var(--font-card-title);
 }
 .plans-selection-card p {
-  margin: 0 0 17px;
+  margin: 0 0 19px;
   color: #6e5855;
   font: 400 13px/1.68 var(--font-body);
 }
 .plans-selection-card ul {
   display: grid;
-  gap: 10px;
-  width: fit-content;
-  max-width: 100%;
-  margin: 0 auto;
-  padding: 0;
+  gap: 8px;
+  width: 100%;
+  margin: 0;
+  padding: 15px 0 0;
+  border-top: 1px solid #eee1d7;
   list-style: none;
   text-align: left;
 }
 .plans-selection-card li {
   display: flex;
   align-items: flex-start;
-  gap: 9px;
-  color: #5f4b46;
-  font: 500 12px/1.6 var(--font-body);
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: #f2f7ef;
+  color: #344f3d;
+  font: 600 12px/1.6 var(--font-body);
 }
 .plans-selection-card li svg {
   flex: 0 0 16px;
-  margin-top: 1px;
-  color: #43845a;
+  margin-top: 2px;
+  color: #39734d;
 }
 @media (max-width: 1130px) {
   .plans-catalog, .plans-compare, .plans-services, .plans-application {
@@ -751,4 +761,99 @@
   .plans-card, .plans-service, .plans-price, .plans-submit { transition: none; }
   .plans-card:hover, .plans-service:hover, .plans-price:hover,
   .plans-submit:hover { transform: none; }
+}
+
+/* Formulario de postulación: jerarquía, campos y estados. */
+.plans-application-form {
+  gap: 13px;
+  padding: clamp(23px, 2.6vw, 34px);
+  border-radius: 24px;
+}
+.plans-application-form .plans-application-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  margin: 0 0 5px;
+  padding-bottom: 19px;
+  border-bottom: 1px solid #f0e2dc;
+}
+.plans-form-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #f9e5e6;
+  color: #a82c49;
+}
+.plans-application-form .plans-application-heading h3 { text-align: left; font-size: clamp(18px, 1.6vw, 23px); }
+.plans-application-heading p { margin: 5px 0 0; color: #79636a; font: 400 12px/1.6 var(--font-body); }
+.plans-form-section-title {
+  margin-top: 4px;
+  color: #a12f4c;
+  font: 700 12px/1.5 var(--font-body);
+}
+.plans-form-section-title:not(:first-child) { padding-top: 5px; }
+.plans-application-form label { gap: 6px; }
+.plans-application-form :is(input, select, textarea) {
+  min-height: 46px;
+  border-radius: 10px;
+  border-color: #e3d4ce;
+  background: #fffcfa;
+}
+.plans-application-form :is(input, select, textarea):focus { background: #fff; border-color: #ad3c57; box-shadow: 0 0 0 3px #f7e2e7; }
+.plans-application-form textarea { min-height: 100px; }
+.plans-submit { cursor: pointer; margin-top: 6px; }
+.plans-submit:hover:not(:disabled) { background: #8c203d; }
+.plans-submit:disabled { opacity: .65; cursor: not-allowed; transform: none; box-shadow: none; }
+.plans-form-note { display: flex; align-items: center; justify-content: center; gap: 7px; color: #79636a; margin: 0; font: 400 11px/1.55 var(--font-body); text-align: center; }
+.plans-form-note svg { flex-shrink: 0; }
+.plans-form-feedback--success { background: #eaf5ec; color: #28613e; border-color: #c9e5d1; }
+.plans-submit-spinner { width: 17px; height: 17px; border: 2px solid #ffffff66; border-top-color: #fff; border-radius: 50%; animation: plans-spin .8s linear infinite; }
+@keyframes plans-spin { to { transform: rotate(360deg); } }
+@media (max-width: 640px) {
+  .plans-application-form { padding: 23px 18px; }
+  .plans-form-icon { flex-basis: 42px; width: 42px; height: 42px; }
+  .plans-application-form :is(input, select, textarea) { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .plans-submit-spinner { animation: none; } }
+
+
+/* Postulación: pasos compactos y columnas equilibradas. */
+.plans-apply-steps { gap: 12px; }
+.plans-apply-steps li {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 15px;
+  min-height: 92px;
+  padding: 18px 40px 18px 18px;
+  border-radius: 18px;
+  background: #fffdfb;
+  border-color: #dfcbbb;
+  box-shadow: 0 5px 16px rgba(97, 54, 50, .06);
+  text-align: left;
+}
+.plans-apply-steps li > div { flex: 1; width: auto; text-align: left; }
+.plans-step-icon { flex: 0 0 48px; width: 48px; height: 48px; margin: 0; border-radius: 13px; }
+.plans-apply-steps h3 { font-size: 14px; text-align: left; margin-bottom: 4px; }
+.plans-apply-steps p { max-width: none; margin: 0; text-align: left; }
+.plans-step-number { top: 12px; right: 12px; background: #f6e7e5; color: #952f49; }
+@media (min-width: 941px) {
+  .plans-apply-layout { align-items: stretch; }
+  .plans-apply-info { height: auto; grid-template-rows: auto 1fr; align-content: stretch; gap: 18px; }
+  .plans-apply-right { display: flex; }
+  .plans-selection-card { flex: 1; justify-content: center; }
+  .plans-application-form { align-self: stretch; height: auto; }
+  .plans-application-form .plans-submit { margin-top: auto; }
+}
+@media (max-width: 940px) {
+  .plans-apply-info { height: auto; }
+  .plans-application-form { height: auto; }
+}
+@media (max-width: 390px) {
+  .plans-apply-steps li { gap: 10px; padding: 15px 35px 15px 12px; }
+  .plans-step-icon { flex-basis: 42px; width: 42px; height: 42px; }
 }
