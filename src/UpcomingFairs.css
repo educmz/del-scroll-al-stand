@@ -893,7 +893,8 @@
 /* Próximas ediciones: listado editorial con imagen a la izquierda. */
 .fair-upcoming-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; width: min(100%, 960px); margin-inline: auto; }
 .fair-upcoming-card { display: grid; grid-template-columns: minmax(0, 35%) minmax(0, 65%); align-items: center; }
-.fair-upcoming-photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: #fff9f2; align-self: center; }
+.fair-upcoming-photo { display: block; width: 100%; height: 100%; min-height: 0; aspect-ratio: 4 / 3; object-fit: cover; background: #fff9f2; align-self: stretch; }
+@media (max-width: 700px) { .fair-upcoming-photo { height: auto; } }
 .fair-upcoming-copy { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: clamp(20px, 2.4vw, 30px); }
 .fair-upcoming-copy h3 { font-size: clamp(20px, 1.8vw, 26px); }
 .fair-upcoming-copy .fair-upcoming-description { display: block; line-height: 1.65; font-size: 14px; margin-bottom: 10px; }
