@@ -271,7 +271,6 @@ function SocialPromotions() {
               <span className="fair-social-tag"><Icon size={16} aria-hidden="true" />{channel}</span>
             </div>
             <div className="fair-social-content">
-              <h4>{label}</h4>
               <div className="fair-social-actions">
                 {profiles[channel] ? (
                   <a className="fair-social-visit" href={profiles[channel]} target="_blank" rel="noopener noreferrer"><Icon size={16} aria-hidden="true" /> Ver en {channel}</a>
