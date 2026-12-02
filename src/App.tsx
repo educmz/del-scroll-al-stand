@@ -501,25 +501,11 @@ function App() {
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-content">
             <div className="hero-copy">
-              <div className="headline-art">
-                <h1 id="hero-title" className="hero-title">
-                  <img
-                    className="hero-title-image"
-                    src={`${baseUrl}images/titulo-portada.png`}
-                    alt="Del Scroll al Stand"
-                    onError={(event) => {
-                      event.currentTarget.onerror = null
-                      event.currentTarget.src = `${baseUrl}images/titulo-portada.svg`
-                    }}
-                  />
-                </h1>
-              </div>
-
               <div className="hero-message">
-                <h2 className="hero-slogan">
+                <h1 id="hero-title" className="hero-slogan">
                   Tu negocio sale del chat
                   <span className="hero-slogan-second">y entra al <em>mundo real</em></span>
-                </h2>
+                </h1>
 
                 <p className="hero-description">
                   Conectamos tu marca con personas reales a través de ferias temáticas
