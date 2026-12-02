@@ -843,7 +843,8 @@
 /* La gráfica navideña pasa a la ficha de la feria principal. */
 .fair-featured-banner {
   overflow: hidden;
-  margin: 0 0 32px;
+  width: min(100%, 880px);
+  margin: 0 auto 32px;
   border: 1px solid var(--fair-line);
   border-radius: 27px;
   background: #fff9f2;
