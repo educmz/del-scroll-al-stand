@@ -129,9 +129,10 @@ export default function Entrepreneurs() {
     <main className="entre-page" id="entrepreneurs-page">
       <PageHero
         id="entre-main-title"
+        variant="entrepreneurs"
+        eyebrow="PARA EMPRENDEDORES"
         compactTitle
         hideDecorations
-        showSwoosh
         title={<><span>Tu marca</span><em>en persona</em></>}
         description="Conecta con nuevos clientes y haz que más personas descubran lo que haces."
         imageFile="emprendedores-portada.jpg"
