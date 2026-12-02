@@ -355,7 +355,7 @@ button:focus-visible {
 /* Portada de Inicio: composición editorial y CTA de mayor jerarquía. */
 .hero {
   position: relative;
-  min-height: clamp(480px, calc(100svh / var(--site-scale, 1) - 92px), 700px);
+  min-height: calc(100svh / var(--site-scale, 1) - 93px);
   overflow: hidden;
   background:
     radial-gradient(ellipse at 84% 24%, rgba(255, 210, 180, .3) 0%, transparent 39%),
@@ -1880,11 +1880,11 @@ a.social-icon:hover { background: #ffcf7a; color: #1b1d4e; }
 .hero .hero-content { display: flex; align-items: center; min-height: inherit; }
 .hero .hero-copy { width: min(100%, 690px); max-width: none; padding: clamp(45px, 5vw, 76px) clamp(28px, 5vw, 80px); text-align: left; }
 .hero .headline-art { width: min(100%, 420px); margin: 0 0 22px; }
-.hero .hero-title-image { filter: drop-shadow(0 3px 12px #0005); }
+.hero .hero-title-image { filter: drop-shadow(1px 0 0 #fff5df) drop-shadow(-1px 0 0 #fff5df) drop-shadow(0 1px 0 #fff5df) drop-shadow(0 -1px 0 #fff5df) drop-shadow(0 3px 9px #0005); }
 .hero .hero-message { margin: 0; }
 .hero .hero-slogan { color: #fff9f2; margin: 0 0 18px; font-size: clamp(26px, 2.8vw, 38px); }
 .hero .hero-slogan em { color: #ffd59b; }
-.hero .hero-slogan em::after { background: #d09d5555; }
+.hero .hero-slogan em::after { content: none; }
 .hero .hero-description { color: #fff8ef; margin: 0 0 26px; text-shadow: 0 1px 8px #0007; }
 .hero .hero-actions { justify-content: flex-start; }
 .hero .hero-media { position: absolute; inset: 0; width: 100%; max-width: none; height: 100%; z-index: -2; padding: 0; }
@@ -1894,7 +1894,7 @@ a.social-icon:hover { background: #ffcf7a; color: #1b1d4e; }
 .hero .btn-secondary { color: #fff; background: #ffffff12; border-color: #ffffff85; backdrop-filter: blur(8px); }
 .hero .btn-secondary:hover { color: #fff; background: #ffffff29; }
 @media (max-width: 850px) {
-  .hero { min-height: 475px; }
+  .hero { min-height: calc(100svh - 81px); }
   .hero::before { background: linear-gradient(90deg, #201d1bcc, #201d1b92); }
   .hero .hero-content { justify-content: center; }
   .hero .hero-copy { padding: 40px 26px; width: min(100%, 690px); }
@@ -1904,3 +1904,9 @@ a.social-icon:hover { background: #ffcf7a; color: #1b1d4e; }
   .hero .headline-art { max-width: 320px; }
   .hero .hero-actions { align-items: flex-start; }
 }
+
+/* La portada inicial completa el espacio visible debajo del header. */
+.hero .hero-content { min-height: inherit; }
+.hero .hero-slogan { text-align: left; }
+@media (min-width: 851px) { .hero { min-height: calc(100svh / var(--site-scale, 1) - 93px); } }
+@media (max-width: 850px) { .hero { min-height: calc(100svh - 81px); } }
