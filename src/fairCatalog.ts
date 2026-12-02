@@ -139,5 +139,5 @@ export function fairApplicationStatus(fair: Fair): string {
 }
 
 export function fairApplicationHref(fair: Fair): string {
-  return `?feria=${encodeURIComponent(fair.id)}#planes-postular`
+  return `${import.meta.env.BASE_URL}planes-y-precios/?feria=${encodeURIComponent(fair.id)}#planes-postular`
 }
