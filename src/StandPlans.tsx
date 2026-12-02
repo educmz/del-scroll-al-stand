@@ -212,13 +212,14 @@ function ApplicationForm() {
   }
 
   return (
-    <form id="stand-plans-form" className="plans-application-form" onSubmit={onSubmit}>
-      <div className="title-eyebrow-group plans-application-heading">
-        <SectionEyebrow>CUÉNTANOS SOBRE TU MARCA</SectionEyebrow>
-        <h3>Formulario de Postulación</h3>
+    <form id="stand-plans-form" className="plans-application-form" onSubmit={onSubmit} aria-busy={submitting}>
+      <div className="plans-application-heading">
+        <span className="plans-form-icon"><ClipboardList size={25} aria-hidden="true" /></span>
+        <div><h3>Formulario de postulación</h3><p>Completa tus datos y da el primer paso para participar.</p></div>
       </div>
+      <div className="plans-form-section-title">Datos de participación</div>
       <label>
-        Feria de interés
+        <span className="plans-field-label">Feria de interés <b aria-hidden="true">*</b></span>
         <span className="plans-select-wrap">
           <select
             required
@@ -237,6 +238,7 @@ function ApplicationForm() {
           <ChevronDown size={17} aria-hidden="true" />
         </span>
       </label>
+      <div className="plans-form-section-title">Datos de tu emprendimiento</div>
       <label>
         <span className="plans-field-label">Nombre del emprendimiento <b aria-hidden="true">*</b></span>
         <input value={application.business} onChange={(event) => setApplication({ ...application, business: event.target.value })} required maxLength={100} placeholder="Nombre de tu marca" />
@@ -259,6 +261,7 @@ function ApplicationForm() {
         <span className="plans-field-label">Cuéntanos sobre tu emprendimiento <b aria-hidden="true">*</b></span>
         <textarea value={application.description} onChange={(event) => setApplication({ ...application, description: event.target.value })} rows={3} maxLength={1000} required placeholder="¿Qué productos o servicios ofreces? ¿Cuál es tu propuesta de valor?" />
       </label>
+      <div className="plans-form-section-title">Tu stand</div>
       <label>
         Plan de stand de interés
         <span className="plans-select-wrap">
@@ -276,8 +279,9 @@ function ApplicationForm() {
         </span>
       </label>
       <div hidden aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" value={website} onChange={event => setWebsite(event.target.value)} /></label></div>
-      <button type="submit" className="plans-submit" disabled={submitting || uncertain}><Send size={17} aria-hidden="true" /> {submitting ? 'Enviando postulación…' : 'Enviar postulación'}</button>
-      {feedback && <p className="plans-form-feedback" role="status">{feedback}</p>}
+      <button type="submit" className="plans-submit" disabled={submitting || uncertain}>{submitting ? <span className="plans-submit-spinner" aria-hidden="true" /> : <Send size={17} aria-hidden="true" />} {submitting ? 'Enviando postulación…' : 'Enviar postulación'}</button>
+      <p className="plans-form-note"><ShieldCheck size={15} aria-hidden="true" /> Usaremos tus datos para gestionar tu postulación.</p>
+      {feedback && <p className={'plans-form-feedback' + (feedback.startsWith('¡Tu postulación') ? ' plans-form-feedback--success' : '')} role="status">{feedback}</p>}
     </form>
   )
 }
