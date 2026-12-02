@@ -1875,7 +1875,7 @@ a.social-icon:hover { background: #ffcf7a; color: #1b1d4e; }
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(90deg, #281922f5 0%, #281922d9 33%, #28192265 68%, #28192222 100%);
+  background: linear-gradient(90deg, #201d1bcc 0%, #201d1bb0 33%, #201d1b30 68%, #201d1b0a 100%);
 }
 .hero .hero-content { display: flex; align-items: center; min-height: inherit; }
 .hero .hero-copy { width: min(100%, 690px); max-width: none; padding: clamp(45px, 5vw, 76px) clamp(28px, 5vw, 80px); text-align: left; }
@@ -1895,7 +1895,7 @@ a.social-icon:hover { background: #ffcf7a; color: #1b1d4e; }
 .hero .btn-secondary:hover { color: #fff; background: #ffffff29; }
 @media (max-width: 850px) {
   .hero { min-height: 475px; }
-  .hero::before { background: linear-gradient(90deg, #281922ec, #281922a8); }
+  .hero::before { background: linear-gradient(90deg, #201d1bcc, #201d1b92); }
   .hero .hero-content { justify-content: center; }
   .hero .hero-copy { padding: 40px 26px; width: min(100%, 690px); }
 }
