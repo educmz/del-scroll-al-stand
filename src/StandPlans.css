@@ -819,3 +819,41 @@
   .plans-application-form :is(input, select, textarea) { font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .plans-submit-spinner { animation: none; } }
+
+
+/* Postulación: pasos compactos y columnas equilibradas. */
+.plans-apply-steps { gap: 12px; }
+.plans-apply-steps li {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 15px;
+  min-height: 92px;
+  padding: 18px 40px 18px 18px;
+  border-radius: 18px;
+  background: #fffdfb;
+  border-color: #dfcbbb;
+  box-shadow: 0 5px 16px rgba(97, 54, 50, .06);
+  text-align: left;
+}
+.plans-apply-steps li > div { flex: 1; width: auto; text-align: left; }
+.plans-step-icon { flex: 0 0 48px; width: 48px; height: 48px; margin: 0; border-radius: 13px; }
+.plans-apply-steps h3 { font-size: 14px; text-align: left; margin-bottom: 4px; }
+.plans-apply-steps p { max-width: none; margin: 0; text-align: left; }
+.plans-step-number { top: 12px; right: 12px; background: #f6e7e5; color: #952f49; }
+@media (min-width: 941px) {
+  .plans-apply-layout { align-items: stretch; }
+  .plans-apply-info { height: auto; grid-template-rows: auto 1fr; align-content: stretch; gap: 18px; }
+  .plans-apply-right { display: flex; }
+  .plans-selection-card { flex: 1; justify-content: center; }
+  .plans-application-form { align-self: stretch; height: auto; }
+  .plans-application-form .plans-submit { margin-top: auto; }
+}
+@media (max-width: 940px) {
+  .plans-apply-info { height: auto; }
+  .plans-application-form { height: auto; }
+}
+@media (max-width: 390px) {
+  .plans-apply-steps li { gap: 10px; padding: 15px 35px 15px 12px; }
+  .plans-step-icon { flex-basis: 42px; width: 42px; height: 42px; }
+}
