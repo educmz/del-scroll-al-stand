@@ -291,9 +291,10 @@ export default function StandPlans() {
     <main className="stand-plans-page" id="stand-plans-page">
       <PageHero
         id="plans-main-title"
+        variant="plans"
+        eyebrow="ENCUENTRA TU ESPACIO"
         compactTitle
         hideDecorations
-        showSwoosh
         title={<><span>Planes y</span><em>precios</em></>}
         description="Encuentra el espacio ideal para tu marca y elige cómo participar en nuestras ferias."
         imageFile="planes-portada.jpg"
