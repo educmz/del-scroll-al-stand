@@ -636,26 +636,33 @@
 .plans-selection-card {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 15px;
+  align-items: flex-start;
+  gap: 17px;
   padding: clamp(23px, 2.35vw, 31px);
-  border: 1px solid #f0dcb9;
-  border-radius: 28px;
-  background: #fff5de;
-  text-align: center;
+  border: 1px solid #dfcbbb;
+  border-top: 4px solid #bf9147;
+  border-radius: 24px;
+  background: #fffdfb;
+  box-shadow: 0 10px 28px rgba(97, 54, 50, .09);
+  text-align: left;
 }
 .plans-selection-card > svg {
-  flex: 0 0 43px;
-  width: 43px;
-  height: 43px;
-  color: #ae7e35;
+  box-sizing: border-box;
+  flex: 0 0 56px;
+  width: 56px;
+  height: 56px;
+  padding: 12px;
+  border-radius: 50%;
+  background: #f7ebd2;
+  color: #97671e;
 }
 .plans-selection-card > div { min-width: 0; width: 100%; }
-.plans-selection-card .title-eyebrow-group { max-width: 100%; margin: 0 auto; }
+.plans-selection-card .title-eyebrow-group { max-width: 100%; width: 100%; margin: 0; align-items: flex-start; text-align: left; }
 .plans-selection-card .section-overline {
-  margin-bottom: 7px;
-  color: #9b7035;
+  margin: 0 0 7px;
+  color: #95631f;
   font-size: 11px;
+  text-align: left;
 }
 .plans-selection-card h3 {
   margin: 0 0 12px;
@@ -663,31 +670,34 @@
   font: 700 clamp(18px, 1.65vw, 22px)/1.32 var(--font-card-title);
 }
 .plans-selection-card p {
-  margin: 0 0 17px;
+  margin: 0 0 19px;
   color: #6e5855;
   font: 400 13px/1.68 var(--font-body);
 }
 .plans-selection-card ul {
   display: grid;
-  gap: 10px;
-  width: fit-content;
-  max-width: 100%;
-  margin: 0 auto;
-  padding: 0;
+  gap: 8px;
+  width: 100%;
+  margin: 0;
+  padding: 15px 0 0;
+  border-top: 1px solid #eee1d7;
   list-style: none;
   text-align: left;
 }
 .plans-selection-card li {
   display: flex;
   align-items: flex-start;
-  gap: 9px;
-  color: #5f4b46;
-  font: 500 12px/1.6 var(--font-body);
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: #f2f7ef;
+  color: #344f3d;
+  font: 600 12px/1.6 var(--font-body);
 }
 .plans-selection-card li svg {
   flex: 0 0 16px;
-  margin-top: 1px;
-  color: #43845a;
+  margin-top: 2px;
+  color: #39734d;
 }
 @media (max-width: 1130px) {
   .plans-catalog, .plans-compare, .plans-services, .plans-application {
