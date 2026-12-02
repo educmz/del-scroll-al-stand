@@ -1,3 +1,4 @@
+import { pageHref } from './routing'
 import PageHero from './PageHero'
 import AboutUsContent from './AboutUsContent'
 import './AboutUs.css'
@@ -17,8 +18,8 @@ export default function AboutUs() {
         imageAlt="Feria con emprendedores, stands y visitantes"
         actions={
           <>
-            <a className="page-hero__button page-hero__button--primary" href="#proximas-ferias">Conoce las ferias</a>
-            <a className="page-hero__button page-hero__button--secondary" href="#planes">Ver planes</a>
+            <a className="page-hero__button page-hero__button--primary" href={pageHref('#proximas-ferias')}>Conoce las ferias</a>
+            <a className="page-hero__button page-hero__button--secondary" href={pageHref('#planes')}>Ver planes</a>
           </>
         }
       />
