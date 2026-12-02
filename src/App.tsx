@@ -9,6 +9,7 @@ import Entrepreneurs from './Entrepreneurs'
 import UpcomingFairs from './UpcomingFairs'
 import { featuredFair, fairApplicationHref } from './fairCatalog'
 import HomeFAQ from './HomeFAQ'
+import PageHero from './PageHero'
 import { ArrowUpRight, CalendarDays, ChartNoAxesCombined, CirclePlay, Heart, Menu, Monitor, Quote, Store, UsersRound, X } from 'lucide-react'
 import { FaFacebookF, FaInstagram, FaTiktok, FaWhatsapp } from 'react-icons/fa6'
 import { motion, useAnimationFrame, useInView, useMotionValue, useReducedMotion, useTransform } from 'motion/react'
@@ -23,24 +24,6 @@ const navigation = [
   { label: 'Planes y precios', href: '#planes' },
   { label: 'Nosotros', href: '#sobre-nosotros' },
 ]
-
-const feriaBlobPath = `M 401 19
-C 447 13, 503 34, 568 70
-C 634 106, 680 159, 705 211
-C 722 247, 729 289, 727 332
-C 723 372, 705 417, 670 454
-C 638 491, 600 508, 557 508
-C 511 508, 473 487, 426 472
-C 376 454, 334 451, 300 464
-C 262 478, 218 507, 161 517
-C 102 528, 60 517, 36 490
-C 9 460, 13 415, 24 368
-C 36 321, 49 288, 46 251
-C 44 208, 31 171, 36 139
-C 40 109, 64 82, 94 77
-C 129 68, 174 78, 213 74
-C 260 57, 312 21, 401 19 Z`
-
 
 const benefits = [
   {
@@ -516,78 +499,25 @@ function App() {
         <UpcomingFairs selectedEditionId={isPastFairDetail ? currentHash.slice('#feria/'.length) : null} />
       ) : (
       <main>
-        <section className="hero" aria-labelledby="hero-title">
-          <div className="hero-content">
-            <div className="hero-copy">
-              <div className="headline-art">
-                <div className="hero-title">
-                  <img
-                    className="hero-title-image"
-                    src={`${baseUrl}images/titulo-portada.png`}
-                    alt="Del Scroll al Stand"
-                    onError={(event) => {
-                      event.currentTarget.onerror = null
-                      event.currentTarget.src = `${baseUrl}images/titulo-portada.svg`
-                    }}
-                  />
-                </div>
-              </div>
-
-              <div className="hero-message">
-                <h1 id="hero-title" className="hero-slogan">
-                  Tu negocio sale del chat
-                  <span className="hero-slogan-second">y entra al <em>mundo real</em></span>
-                </h1>
-
-                <p className="hero-description">
-                  Conectamos tu marca con personas reales a través de ferias temáticas
-                  llenas de encuentros, experiencias y nuevas oportunidades de venta.
-                </p>
-
-                <div className="hero-actions">
-                  <a className="btn btn-primary" href={pageHref('#planes-postular')}>
-                    Participar en una feria
-                    <ArrowUpRight aria-hidden="true" size={20} strokeWidth={2.4} />
-                  </a>
-                  <a className="btn btn-secondary" href={pageHref('#sobre-nosotros')}>
-                    <CirclePlay aria-hidden="true" size={21} strokeWidth={2.1} />
-                    Conoce el proyecto
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <div className="hero-media">
-              <div className="hero-photo-frame">
-                <svg
-                  className="hero-photo-svg"
-                  viewBox="0 0 738 547"
-                  xmlns="http://www.w3.org/2000/svg"
-                  role="img"
-                  aria-label="Feria Del Scroll al Stand con emprendedores y visitantes"
-                >
-                  <defs>
-                    <clipPath id="feria-photo-clip">
-                      <path d={feriaBlobPath} />
-                    </clipPath>
-                  </defs>
-                  <g className="hero-photo-depth">
-                    <path d={feriaBlobPath} fill="white" />
-                    <image
-                      href={`${baseUrl}images/feria-portada.png`}
-                      x="0"
-                      y="0"
-                      width="738"
-                      height="547"
-                      preserveAspectRatio="xMidYMid slice"
-                      clipPath="url(#feria-photo-clip)"
-                    />
-                  </g>
-                </svg>
-              </div>
-            </div>
-          </div>
-        </section>
+        <PageHero
+          id="hero-title"
+          variant="home"
+          hideDecorations
+          title={<><span>Tu negocio sale del chat</span><em>y entra al mundo real</em></>}
+          description="Conectamos tu marca con personas reales a través de ferias temáticas llenas de encuentros, experiencias y nuevas oportunidades de venta."
+          imageFile="inicio-portada-nueva.webp"
+          imageAlt="Emprendedora entregando una compra en una feria local"
+          actions={
+            <>
+              <a className="page-hero__button page-hero__button--primary" href={pageHref('#planes-postular')}>
+                Participar en una feria <ArrowUpRight aria-hidden="true" size={20} />
+              </a>
+              <a className="page-hero__button page-hero__button--secondary" href={pageHref('#sobre-nosotros')}>
+                <CirclePlay aria-hidden="true" size={21} /> Conoce el proyecto
+              </a>
+            </>
+          }
+        />
 
         <section className="benefits-and-process" aria-label="Beneficios y participación">
           <div className="benefits-heading">

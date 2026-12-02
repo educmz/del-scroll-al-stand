@@ -373,7 +373,7 @@
 
 
 /* Portadas permanentes: fotografía de extremo a extremo y texto superpuesto. */
-.page-hero:is(.page-hero--fairs, .page-hero--entrepreneurs, .page-hero--plans, .page-hero--about) {
+.page-hero:is(.page-hero--home, .page-hero--fairs, .page-hero--entrepreneurs, .page-hero--plans, .page-hero--about) {
   --hero-tint: 30, 27, 26;
   --hero-highlight: #ffd59b;
   display: flex;
@@ -457,7 +457,7 @@
 .page-hero.page-hero--about .page-hero__copy { align-items: center; text-align: center; }
 .page-hero.page-hero--about .page-hero__actions { justify-content: center; }
 @media (max-width: 740px) {
-  .page-hero:is(.page-hero--fairs, .page-hero--entrepreneurs, .page-hero--plans, .page-hero--about) { min-height: 24.375rem; justify-content: center; }
+  .page-hero:is(.page-hero--home, .page-hero--fairs, .page-hero--entrepreneurs, .page-hero--plans, .page-hero--about) { min-height: 24.375rem; justify-content: center; }
   .page-hero:not(.page-hero--campaign)::before { background: linear-gradient(90deg, rgba(var(--hero-tint), .80), rgba(var(--hero-tint), .57)); }
   .page-hero:not(.page-hero--campaign) .page-hero__copy { padding: 2.5rem 1.625rem; min-height: 0; }
   .page-hero:not(.page-hero--campaign) .page-hero__title { font-size: clamp(2.3125rem, 8vw, 3.125rem); }
@@ -466,3 +466,9 @@
 @media (max-width: 420px) {
   .page-hero:not(.page-hero--campaign) .page-hero__actions { width: 100%; }
 }
+
+/* Inicio comparte altura, tipografía y distribución de las portadas interiores. */
+.page-hero--home .page-hero__image { object-position: 65% center; }
+.page-hero--home .page-hero__headline { width: min(100%, 46rem); }
+.page-hero--home::before { background: linear-gradient(90deg, #211b16d9 0%, #211b16ac 33%, #211b1638 66%, #211b1608 100%); }
+@media (max-width: 740px) { .page-hero--home::before { background: linear-gradient(90deg, #211b16d9, #211b168c); } }
