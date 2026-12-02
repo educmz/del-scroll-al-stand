@@ -694,6 +694,7 @@ function App() {
         <svg className="footer-wave" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true">
           <path d="M0 24 C220 46 475 48 700 31 S1180 0 1440 24 L1440 48 L0 48 Z" />
         </svg>
+        <div className="footer-body">
         <div className="footer-content">
           <div className="footer-identity">
             <img
@@ -711,6 +712,7 @@ function App() {
             <a href="#proximas-ferias">Ferias</a>
             <a href="#preguntas-frecuentes">Preguntas frecuentes</a>
             <a href="#planes">Planes y precios</a>
+            <a href="#emprendedores">Emprendedores</a>
           </nav>
 
           <div className="footer-column footer-contact" aria-label="Contacto">
@@ -722,6 +724,7 @@ function App() {
           <nav className="footer-column" aria-label="Sobre nosotros">
             <h3>Sobre nosotros</h3>
             <a href="#sobre-nosotros">Nuestra historia</a>
+            <a href="#planes-postular">Postula tu marca</a>
           </nav>
 
           <div className="footer-socials">
@@ -733,6 +736,8 @@ function App() {
               <a className="social-icon" href="https://wa.me/51979841893" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><FaWhatsapp size={29} aria-hidden="true" /></a>
             </div>
           </div>
+        </div>
+        <div className="footer-bottom"><span>© {new Date().getFullYear()} Del Scroll al Stand</span><span>Apoyamos el talento local.</span></div>
         </div>
       </footer>
     </div>
