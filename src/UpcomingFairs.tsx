@@ -127,16 +127,16 @@ function FairDetails({ fair }: { fair: Fair }) {
             <span className="fair-detail-icon fair-detail-icon-mint"><Clock3 size={26} aria-hidden="true" /></span>
             <div>
               <h3>Horario</h3>
-              <p>{fair.schedule || 'Por confirmar'}</p>
-              {fair.scheduleIsExample && <small>Propuesta · por confirmar</small>}
+              <p>{fair.scheduleIsExample ? 'Por confirmar' : fair.schedule || 'Por confirmar'}</p>
+
             </div>
           </article>
           <article className="fair-detail-card">
             <span className="fair-detail-icon fair-detail-icon-peach"><Ticket size={26} aria-hidden="true" /></span>
             <div>
               <h3>Ingreso</h3>
-              <p>{fair.access || 'Por confirmar'}</p>
-              {fair.accessIsExample && <small>Propuesta · por confirmar</small>}
+              <p>{fair.accessIsExample ? 'Por confirmar' : fair.access || 'Por confirmar'}</p>
+
             </div>
           </article>
         </div>
@@ -156,11 +156,7 @@ function FairDetails({ fair }: { fair: Fair }) {
           </a>
         </div>
       </div>
-      <div className="fair-details-note">
-        <Info size={18} aria-hidden="true" />
-        <p>El horario de 11:00 a. m. a 9:00 p. m. y el ingreso libre son <strong>datos de ejemplo</strong> para completar el diseño, pendientes de confirmación oficial. Comprueba las condiciones antes de asistir.</p>
-        <WhatsappContact fair={fair} />
-      </div>
+      <WhatsappContact fair={fair} />
     </div>
   )
 }
@@ -297,7 +293,7 @@ function UpcomingEditionCard({ fair }: { fair: Fair }) {
     <article className="fair-upcoming-card">
       <FairPhoto file={fair.image} alt={'Imagen promocional de ' + fair.name} className="fair-upcoming-photo" />
       <div className="fair-upcoming-copy">
-        <span className="fair-card-status">{fairApplicationStatus(fair)}</span>
+        {typeof fair.applicationsOpen === 'boolean' && <span className="fair-card-status">{fairApplicationStatus(fair)}</span>}
         <h3>{fair.name}</h3>
         <p><CalendarDays size={17} aria-hidden="true" />{fair.dates}</p>
         <p><MapPin size={17} aria-hidden="true" />{fair.venue}, {fair.district}</p>
@@ -466,7 +462,7 @@ export default function UpcomingFairs({ selectedEditionId = null }: { selectedEd
             <figcaption>
               <span>Feria Navideña 2026</span>
               <strong>{featuredFair.dates} · {featuredFair.district}</strong>
-              <span className="fair-featured-status">{fairApplicationStatus(featuredFair)}</span>
+              {typeof featuredFair.applicationsOpen === 'boolean' && <span className="fair-featured-status">{fairApplicationStatus(featuredFair)}</span>}
             </figcaption>
           </figure>
           <FairDetails fair={featuredFair} />
