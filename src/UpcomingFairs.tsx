@@ -297,7 +297,8 @@ function UpcomingEditionCard({ fair }: { fair: Fair }) {
         {typeof fair.applicationsOpen === 'boolean' && <span className="fair-card-status">{fairApplicationStatus(fair)}</span>}
         <h3>{fair.name}</h3>
         <p><CalendarDays size={17} aria-hidden="true" />{fair.dates}</p>
-        <p><MapPin size={17} aria-hidden="true" />{fair.venue}, {fair.district}</p>
+        {(fair.venue || fair.district) && <p><MapPin size={17} aria-hidden="true" />{[fair.venue, fair.district].filter(Boolean).join(', ')}</p>}
+        {fair.description && <p className="fair-upcoming-description">{fair.description}</p>}
         <a href={fairApplicationHref(fair)} className="fair-text-link">
           Solicitar participación <ArrowRight size={17} aria-hidden="true" />
         </a>
@@ -478,7 +479,7 @@ export default function UpcomingFairs({ selectedEditionId = null }: { selectedEd
             eyebrow="LO QUE VIENE"
             title="Próximas ferias"
             id="fair-next-title"
-            description="Las próximas ediciones de Del Scroll al Stand se anunciarán aquí con todos sus detalles."
+            description="Descubre las próximas ediciones de Del Scroll al Stand y elige en cuál quieres participar."
           />
           {upcomingFairs.length ? (
             <div className="fair-upcoming-grid">
