@@ -7,9 +7,10 @@ export default function AboutUs() {
     <main className="about-page" id="about-page">
       <PageHero
         id="about-main-title"
+        variant="about"
+        eyebrow="DEL SCROLL AL STAND"
         compactTitle
         hideDecorations
-        showSwoosh
         title={<><span>Nuestra</span><em>historia</em></>}
         description="Creamos encuentros que conectan a los emprendedores con nuevas oportunidades."
         imageFile="sobre-nosotros-portada.png"
